@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors } from "../../constants/theme";
@@ -27,8 +28,7 @@ export default function HomeScreen() {
           </Text>
         </View>
 
-        {/* Barra de búsqueda (después abrirá la pantalla Navigation 1) */}
-        <Pressable style={styles.search} onPress={() => {}} accessibilityRole="search">
+               <Pressable style={styles.search} onPress={() => router.push("/search")} accessibilityRole="search">
           <Ionicons name="search" size={22} color={colors.text} />
           <Text style={styles.searchText}>Search a place ...</Text>
         </Pressable>
@@ -42,7 +42,11 @@ export default function HomeScreen() {
           <Text style={styles.cardText}>
             Start <Text style={styles.alertText}>in {nextClass.startsInMinutes} min</Text>
           </Text>
-          <Pressable style={styles.goButton} onPress={() => {}} accessibilityRole="button">
+          <Pressable
+            style={styles.goButton}
+            onPress={() => router.push({ pathname: "/navigate", params: { id: nextClass.room } })}
+            accessibilityRole="button"
+          >
             <Text style={styles.goButtonText}>Go Now</Text>
           </Pressable>
         </View>

@@ -15,13 +15,28 @@ export const nextClass = {
 // Lugares de la sección "Explore"
 export const exploreItems = [
   {
-    id: "residential",
-    label: "Residential",
-    image: require("../../assets/images/residential.png"),
+    id: "food",
+    label: "Food",
+    image: require("../../assets/images/explore-food.png"),
+  },
+  {
+    id: "sports",
+    label: "Sports",
+    image: require("../../assets/images/explore-sports.png"),
+  },
+  {
+    id: "rest",
+    label: "Rest zones",
+    image: require("../../assets/images/explore-rest.png"),
   },
   {
     id: "classroom",
-    label: "Classroom",
+    label: "Classrooms",
     image: require("../../assets/images/classroom.png"),
+  },
+  {
+    id: "residential",
+    label: "Residential",
+    image: require("../../assets/images/residential.png"),
   },
 ];
