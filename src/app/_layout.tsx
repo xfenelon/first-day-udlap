@@ -8,6 +8,7 @@ export default function RootLayout() {
             <Stack.Screen name="new-task" options={{ presentation: "modal" }} />
       <Stack.Screen name="search" />
       <Stack.Screen name="navigate" />
+      <Stack.Screen name="info" />
     </Stack>
   );
 }

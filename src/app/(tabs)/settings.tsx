@@ -31,6 +31,12 @@ export default function SettingsScreen() {
       }
       return;
     }
+    // Estas opciones abren su pantalla de información
+    if (["profile", "help", "confidentiality", "about"].includes(id)) {
+      setMessage("");
+      router.push({ pathname: "/info", params: { id } });
+      return;
+    }
     // El resto de opciones todavía no existen
     setMessage(`"${label}" is coming soon`);
   }

@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -41,7 +41,11 @@ export default function NotificationsScreen() {
           <Text style={styles.cardText}>
             {nextClass.room} · {nextClass.time}
           </Text>
-          <Pressable style={styles.goButton} onPress={() => {}} accessibilityRole="button">
+          <Pressable
+            style={styles.goButton}
+            onPress={() => router.push({ pathname: "/navigate", params: { id: nextClass.room } })}
+            accessibilityRole="button"
+          >
             <Text style={styles.goButtonText}>Go Now</Text>
           </Pressable>
         </View>

@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -122,7 +123,11 @@ export default function ScheduleScreen() {
               <Text style={styles.detailText}>{selected.email}</Text>
             </View>
 
-            <Pressable style={styles.goButton} onPress={() => {}} accessibilityRole="button">
+            <Pressable
+              style={styles.goButton}
+              onPress={() => router.push({ pathname: "/navigate", params: { id: selected.room } })}
+              accessibilityRole="button"
+            >
               <Ionicons name="navigate" size={18} color="#FFFFFF" />
               <Text style={styles.goButtonText}>Take me there</Text>
             </Pressable>
