@@ -9,6 +9,7 @@ export const nextClass = {
   course: "CALCULUS II",
   room: "CN220",
   startsInMinutes: 25,
+  time: "3:00 - 4:15 PM",
 };
 
 // Lugares de la sección "Explore"
