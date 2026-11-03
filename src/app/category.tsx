@@ -1,0 +1,110 @@
+import { Ionicons } from "@expo/vector-icons";
+import { router, useLocalSearchParams } from "expo-router";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { colors } from "../constants/theme";
+import { CATEGORIES, Category, photos, places } from "../data/places";
+
+export default function CategoryScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const category = (id && id in CATEGORIES ? id : "food") as Category;
+  const info = CATEGORIES[category];
+  const list = places.filter((p) => p.category === category);
+
+  function goBack() {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/home");
+    }
+  }
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      {/* Encabezado */}
+      <View style={styles.header}>
+        <Pressable onPress={goBack} style={styles.backButton} accessibilityRole="button" accessibilityLabel="Go back">
+          <Ionicons name="arrow-back" size={26} color={colors.text} />
+        </Pressable>
+        <Text style={styles.title}>{info.title}</Text>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.intro}>{info.intro}</Text>
+
+        {list.map((item) => {
+          const photo = photos[item.id];
+          return (
+            <View key={item.id} style={styles.card}>
+              {/* Foto o mockup */}
+              {photo ? (
+                <Image source={photo} style={styles.photo} resizeMode="cover" accessibilityLabel={`Photo of ${item.name}`} />
+              ) : (
+                <View style={styles.placeholder}>
+                  <Ionicons name={item.icon} size={40} color={colors.text} />
+                  <Text style={styles.placeholderText}>Photo coming soon</Text>
+                </View>
+              )}
+
+              <View style={styles.cardBody}>
+                <View style={styles.cardInfo}>
+                  <Text style={styles.cardTitle}>{item.name}</Text>
+                  <Text style={styles.cardText}>{item.description}</Text>
+                </View>
+                <Pressable
+                  onPress={() => router.push({ pathname: "/navigate", params: { id: item.id } })}
+                  style={styles.goButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Take me to ${item.name}`}
+                >
+                  <Ionicons name="navigate" size={16} color="#FFFFFF" />
+                  <Text style={styles.goButtonText}>Take me there</Text>
+                </Pressable>
+              </View>
+            </View>
+          );
+        })}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: colors.background },
+  header: { flexDirection: "row", alignItems: "center", paddingHorizontal: 12, paddingVertical: 8 },
+  backButton: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
+  title: { fontSize: 20, fontWeight: "bold", color: colors.text, marginLeft: 8, flexShrink: 1 },
+  content: { paddingHorizontal: 20, paddingBottom: 24 },
+  intro: { fontSize: 16, color: colors.text, marginBottom: 14 },
+  card: {
+    borderWidth: 1,
+    borderColor: "#CFCFC0",
+    borderRadius: 16,
+    backgroundColor: "#FFFFFF",
+    marginBottom: 14,
+    overflow: "hidden",
+  },
+  photo: { width: "100%", height: 150 },
+  placeholder: {
+    height: 150,
+    backgroundColor: "#ECECDC",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+  },
+  placeholderText: { fontSize: 14, color: "#6B6B6B" },
+  cardBody: { flexDirection: "row", alignItems: "center", padding: 12, gap: 10 },
+  cardInfo: { flex: 1 },
+  cardTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
+  cardText: { fontSize: 14, color: "#6B6B6B", marginTop: 2 },
+  goButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: colors.success,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    minHeight: 44,
+  },
+  goButtonText: { color: "#FFFFFF", fontSize: 14, fontWeight: "600" },
+});

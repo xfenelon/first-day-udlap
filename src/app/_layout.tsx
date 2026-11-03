@@ -9,6 +9,7 @@ export default function RootLayout() {
       <Stack.Screen name="search" />
       <Stack.Screen name="navigate" />
       <Stack.Screen name="info" />
+      <Stack.Screen name="category" />
     </Stack>
   );
 }

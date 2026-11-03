@@ -55,7 +55,12 @@ export default function HomeScreen() {
         <Text style={styles.sectionTitle}>Explore</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {exploreItems.map((item) => (
-            <Pressable key={item.id} style={styles.exploreItem} accessibilityRole="button">
+            <Pressable
+              key={item.id}
+              style={styles.exploreItem}
+              onPress={() => router.push({ pathname: "/category", params: { id: item.id } })}
+              accessibilityRole="button"
+            >
               <Image source={item.image} style={styles.exploreImage} />
               <Text style={styles.exploreLabel}>{item.label}</Text>
             </Pressable>
