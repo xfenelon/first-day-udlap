@@ -79,6 +79,7 @@ export const photos: Record<string, any> = {
   "rest-bonfire-garden": require("../../assets/images/places/rest-bonfire-garden.jpg"),
   "rest-meditation-garden": require("../../assets/images/places/rest-meditation-garden.jpg"),
   "rest-central-fountain": require("../../assets/images/places/rest-central-fountain.jpg"),
+
   // ---- Residential colleges ----
   "res-cain-murray": require("../../assets/images/places/res-cain-murray.jpg"),
   "res-ray-lindley": require("../../assets/images/places/res-ray-lindley.jpg"),
@@ -87,8 +88,8 @@ export const photos: Record<string, any> = {
 };
 
 // Menús y reglamentos (se ven con el botón de cada tarjeta)
-const MENUS_AMERICAN: Gallery = {
-  label: "See menu",
+const MENUS_SMALL: Gallery = {
+  label: "Know the menu",
   images: [
     require("../../assets/images/places/food-menu-desayunos.jpg"),
     require("../../assets/images/places/food-menu-plaquetesdedesayunos.jpg"),
@@ -157,8 +158,8 @@ export const places: Place[] = [
   place("res-jose-gaos", "Colegio José Gaos", "residential", "home-outline", "Residential college"),
 
   // ---- Food ----
-  place("food-american-cafeteria", "American Cafeteria (Comedor Américas)", "food", "restaurant-outline", "Main cafeteria · breakfast, meals & green line", MENUS_AMERICAN),
-  place("food-small-cafeteria", "Small Cafeteria", "food", "cafe-outline", "Coffee and quick snacks"),
+  place("food-american-cafeteria", "American Cafeteria (Comedor Américas)", "food", "restaurant-outline", "Main cafeteria"),
+  place("food-small-cafeteria", "Small Cafeteria", "food", "cafe-outline", "Breakfast, meals & green line", MENUS_SMALL),
   place("food-comedor-humanidades", "Comedor Humanidades", "food", "restaurant-outline", "Dining hall"),
   place("food-madison", "Madison Fast Grill", "food", "fast-food-outline", "Burgers and grill"),
   place("food-chipogrill", "ChipoGrill", "food", "fast-food-outline", "Grill"),
