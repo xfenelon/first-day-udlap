@@ -31,7 +31,6 @@ const P: Record<string, any> = {
   "cn124": require("../../assets/images/campus/cn124.jpg"),
   "ia103": require("../../assets/images/campus/ia103.jpg"),
   "ia103-2": require("../../assets/images/campus/ia103-2.jpg"),
-  "ia103": require("../../assets/images/campus/ia103.jpg"),
   "ia105": require("../../assets/images/campus/ia105.jpg"),
   "ia108": require("../../assets/images/campus/ia108.jpg"),
   "ia120": require("../../assets/images/campus/ia120.jpg"),
