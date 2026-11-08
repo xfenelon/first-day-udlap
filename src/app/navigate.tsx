@@ -66,7 +66,9 @@ export default function NavigateScreen() {
         <View style={styles.centered}>
           <Image source={require("../../assets/images/bear.png")} style={styles.bearBig} resizeMode="contain" />
           <Text style={styles.bigText}>You made it! 🎉</Text>
-          <Text style={styles.smallText}>Welcome to {place.name}. Have a great class!</Text>
+          <Text style={styles.smallText}>
+            Welcome to {place.name}.{place.category === "classroom" ? " Have a great class!" : " Enjoy!"}
+          </Text>
           <Pressable onPress={() => router.replace("/home")} style={styles.primaryButton} accessibilityRole="button">
             <Text style={styles.primaryButtonText}>Back to home</Text>
           </Pressable>
@@ -138,7 +140,7 @@ export default function NavigateScreen() {
 
         {/* Botones de abajo */}
         <View style={styles.bottomRow}>
-          {step.phase === "building" ? (
+          {step.phase === "building" || !place.floor ? (
             <Pressable onPress={openMaps} style={styles.secondaryButton} accessibilityRole="button">
               <Ionicons name="map-outline" size={20} color={colors.text} />
               <Text style={styles.secondaryButtonText}>Open Maps</Text>
@@ -156,7 +158,9 @@ export default function NavigateScreen() {
             </Pressable>
           ) : (
             <Pressable onPress={() => setArrived(true)} style={styles.primaryButton} accessibilityRole="button">
-              <Text style={styles.primaryButtonText}>Found the class!</Text>
+              <Text style={styles.primaryButtonText}>
+                {place.category === "classroom" ? "Found the class!" : "I'm here!"}
+              </Text>
             </Pressable>
           )}
         </View>

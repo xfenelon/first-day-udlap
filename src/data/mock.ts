@@ -30,6 +30,11 @@ export const exploreItems = [
     image: require("../../assets/images/explore-rest.png"),
   },
   {
+    id: "services",
+    label: "Services",
+    image: require("../../assets/images/places/other-medicalcenter.jpg"),
+  },
+  {
     id: "buildings",
     label: "Buildings",
     image: require("../../assets/images/classroom.png"),

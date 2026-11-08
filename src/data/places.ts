@@ -5,13 +5,16 @@ type IconName = keyof typeof Ionicons.glyphMap;
 
 // Un paso de la ruta: mapa + foto + instrucción
 export type RouteStep = {
-    map?: any;
+  map?: any;
   photo?: any;
   instruction: string;
-  phase: "building" | "class";
+  phase: "building" | "class"; // "building" = llegando al edificio, "class" = dentro del edificio
 };
 
-export type Category = "food" | "sports" | "rest" | "buildings" | "residential" | "classroom";
+export type Category = "food" | "sports" | "rest" | "buildings" | "residential" | "classroom" | "services";
+
+// Galería extra de un lugar (menú de comida, reglamento de la alberca...)
+export type Gallery = { label: string; images: any[] };
 
 export type Place = {
   id: string;
@@ -21,6 +24,7 @@ export type Place = {
   category: Category;
   floor?: string;
   steps: RouteStep[];
+  gallery?: Gallery;
 };
 
 // Títulos de cada categoría
@@ -31,55 +35,101 @@ export const CATEGORIES: Record<Category, { title: string; intro: string; icon: 
   buildings: { title: "BUILDINGS", intro: "Get to know the main academic buildings.", icon: "business-outline" },
   residential: { title: "RESIDENTIAL COLLEGES", intro: "Where students live on campus.", icon: "home-outline" },
   classroom: { title: "CLASSROOMS", intro: "Find your classroom.", icon: "school-outline" },
+  services: { title: "SERVICES", intro: "Useful places for your daily life on campus.", icon: "medkit-outline" },
 };
 
-// 📸 FOTOS: cuando tengan una foto, quiten las // de su línea
-// y revisen que el archivo exista en assets/images con ese nombre exacto.
+// 📸 FOTOS: la foto principal de cada lugar (por id).
+// Las que tienen // todavía no tienen foto: quiten las // cuando la tengan en assets/images/places
 export const photos: Record<string, any> = {
-  // ---- Buildings ----
-  // "building-ia": require("../../assets/images/building-ia.png"),
-  // "building-business": require("../../assets/images/building-business.png"),
-  // "building-health": require("../../assets/images/building-health.png"),
-  // "building-humanities": require("../../assets/images/building-humanities.png"),
-  // ---- Rest zones ----
-  // "rest-library": require("../../assets/images/rest-library.png"),
-  // "rest-lake": require("../../assets/images/rest-lake.png"),
-  // "rest-couple-garden": require("../../assets/images/rest-couple-garden.png"),
-  // "rest-bonfire-garden": require("../../assets/images/rest-bonfire-garden.png"),
-  // "rest-meditation-garden": require("../../assets/images/rest-meditation-garden.png"),
-  // "rest-central-fountain": require("../../assets/images/rest-central-fountain.png"),
-  // ---- Residential colleges ----
-  // "res-cain-murray": require("../../assets/images/res-cain-murray.png"),
-  // "res-ray-lindley": require("../../assets/images/res-ray-lindley.png"),
-  // "res-ignacio-bernal": require("../../assets/images/res-ignacio-bernal.png"),
-  // "res-jose-gaos": require("../../assets/images/res-jose-gaos.png"),
   // ---- Food ----
-  // "food-comedor-americas": require("../../assets/images/food-comedor-americas.png"),
-  // "food-comedor-humanidades": require("../../assets/images/food-comedor-humanidades.png"),
-  // "food-fast-fruit-1": require("../../assets/images/food-fast-fruit-1.png"),
-  // "food-fast-fruit-2": require("../../assets/images/food-fast-fruit-2.png"),
-  // "food-madison-grill": require("../../assets/images/food-madison-grill.png"),
-  // "food-pizza": require("../../assets/images/food-pizza.png"),
-  // "food-circle-k": require("../../assets/images/food-circle-k.png"),
-  // "food-mostovoi": require("../../assets/images/food-mostovoi.png"),
+  "food-american-cafeteria": require("../../assets/images/places/food-american-cafeteria.jpg"),
+  "food-small-cafeteria": require("../../assets/images/places/food-smallcafeteria.jpg"),
+  "food-madison": require("../../assets/images/places/food-madison-fastgrill.jpg"),
+  "food-chipogrill": require("../../assets/images/places/food-chipogrill.jpg"),
+  "food-king-kebab": require("../../assets/images/places/food-king-kebab.jpg"),
+  "food-flautan": require("../../assets/images/places/food-flautan.jpg"),
+  "food-papa-johns": require("../../assets/images/places/food-papajohn.jpg"),
+  "food-karma-bagel": require("../../assets/images/places/food-karmabagel.jpg"),
+  "food-mosto": require("../../assets/images/places/food-mosto.jpg"),
+  "food-yuka-pioca": require("../../assets/images/places/food-yuka-pioca.jpg"),
+  "food-fast-fruit-1": require("../../assets/images/places/food-fastfruitfactory-1.jpg"),
+  "food-fast-fruit-2": require("../../assets/images/places/food-fastfruitfactory-2.jpg"),
   // ---- Sports ----
-  // "sports-pool": require("../../assets/images/sports-pool.png"),
-  // "sports-throwing-field": require("../../assets/images/sports-throwing-field.png"),
-  // "sports-soccer-fields": require("../../assets/images/sports-soccer-fields.png"),
-  // "sports-soccer-7": require("../../assets/images/sports-soccer-7.png"),
-  // "sports-football-field": require("../../assets/images/sports-football-field.png"),
-  // "sports-tennis": require("../../assets/images/sports-tennis.png"),
-  // "sports-outdoor-courts": require("../../assets/images/sports-outdoor-courts.png"),
-  // "sports-futsal": require("../../assets/images/sports-futsal.png"),
-  // "sports-track": require("../../assets/images/sports-track.png"),
-  // "sports-templo-del-dolor": require("../../assets/images/sports-templo-del-dolor.png"),
-  // "sports-weight-gym": require("../../assets/images/sports-weight-gym.png"),
-  // "sports-moe-williams": require("../../assets/images/sports-moe-williams.png"),
+  "sports-pool": require("../../assets/images/places/sports-swimmingpool.jpg"),
+  "sports-track": require("../../assets/images/places/sports-pista.jpg"),
+  "sports-weight-gym": require("../../assets/images/places/sports-gymnasioluis.jpg"),
+  "sports-moe-williams": require("../../assets/images/places/sports-gymnasiomorris.jpg"),
+  "sports-outdoor-courts": require("../../assets/images/places/sports-20261107-124018.jpg"),
+  "sports-throwing-field": require("../../assets/images/places/sports-20261107-123530.jpg"),
+  "sports-soccer-fields": require("../../assets/images/places/sports-20261107-124139.jpg"),
+  "sports-templo-del-dolor": require("../../assets/images/places/sports-20261107-171432.jpg"),
+  // ---- Services ----
+  "services-medical-center": require("../../assets/images/places/other-medicalcenter.jpg"),
+  "services-lost-found": require("../../assets/images/places/other-lostobject.jpg"),
+  "services-atm": require("../../assets/images/places/other-atm-main-cafeteria.jpg"),
+  // ---- Buildings ----
+  "building-ia": require("../../assets/images/places/building-ia.jpg"),
+  "building-business": require("../../assets/images/places/building-business.jpg"),
+  "building-health": require("../../assets/images/places/building-health.jpg"),
+  "building-humanities": require("../../assets/images/places/building-humanities.jpg"),
+  // ---- Rest zones ----
+  // "rest-library": require("../../assets/images/places/rest-library.jpg"),
+  // "rest-lake": require("../../assets/images/places/rest-lake.jpg"),
+  // "rest-couple-garden": require("../../assets/images/places/rest-couple-garden.jpg"),
+  // "rest-bonfire-garden": require("../../assets/images/places/rest-bonfire-garden.jpg"),
+  // "rest-meditation-garden": require("../../assets/images/places/rest-meditation-garden.jpg"),
+  // "rest-central-fountain": require("../../assets/images/places/rest-central-fountain.jpg"),
+  // ---- Residential colleges ----
+  "res-cain-murray": require("../../assets/images/places/res-cain-murray.jpg"),
+  "res-ray-lindley": require("../../assets/images/places/res-ray-lindley.jpg"),
+  "res-ignacio-bernal": require("../../assets/images/places/res-ignacio-bernal.jpg"),
+  "res-jose-gaos": require("../../assets/images/places/res-jose-gaos.jpg"),
+};
+
+// Menús y reglamentos (se ven con el botón de cada tarjeta)
+const MENUS_AMERICAN: Gallery = {
+  label: "See menu",
+  images: [
+    require("../../assets/images/places/food-menu-desayunos.jpg"),
+    require("../../assets/images/places/food-menu-plaquetesdedesayunos.jpg"),
+    require("../../assets/images/places/food-menu-comidas.jpg"),
+    require("../../assets/images/places/food-menu-tododeldia.jpg"),
+    require("../../assets/images/places/food-menu-lineaverde.jpg"),
+    require("../../assets/images/places/food-menu-lineaverde-2.jpg"),
+  ],
+};
+const POOL_RULES: Gallery = {
+  label: "See pool rules",
+  images: [require("../../assets/images/places/sports-reglementation-swimmingpool.jpg")],
+};
+const TRACK_RULES: Gallery = {
+  label: "See track rules",
+  images: [require("../../assets/images/places/sports-reglementation-pista.jpg")],
+};
+const TEMPLO_MORE: Gallery = {
+  label: "See more photos",
+  images: [require("../../assets/images/places/sports-20261107-170928.jpg")],
+};
+const LOST_FOUND_MORE: Gallery = {
+  label: "See more",
+  images: [require("../../assets/images/places/other-lostobject-2.jpg")],
 };
 
 // Atajo para crear lugares que todavía no tienen ruta
-function place(id: string, name: string, category: Category, icon: IconName, description: string): Place {
-  return { id, name, category, icon, description, steps: [] };
+function place(
+  id: string,
+  name: string,
+  category: Category,
+  icon: IconName,
+  description: string,
+  gallery?: Gallery
+): Place {
+  // Si ya tiene foto, la "ruta" es esa foto para reconocer el lugar
+  const photo = photos[id];
+  const steps: RouteStep[] = photo
+    ? [{ photo, instruction: `Look for ${name}. This is what it looks like.`, phase: "class" }]
+    : [];
+  return { id, name, category, icon, description, steps, gallery };
 }
 
 export const places: Place[] = [
@@ -107,17 +157,26 @@ export const places: Place[] = [
   place("res-jose-gaos", "Colegio José Gaos", "residential", "home-outline", "Residential college"),
 
   // ---- Food ----
-  place("food-comedor-americas", "Comedor Américas", "food", "restaurant-outline", "Dining hall"),
+  place("food-american-cafeteria", "American Cafeteria (Comedor Américas)", "food", "restaurant-outline", "Main cafeteria · breakfast, meals & green line", MENUS_AMERICAN),
+  place("food-small-cafeteria", "Small Cafeteria", "food", "cafe-outline", "Coffee and quick snacks"),
   place("food-comedor-humanidades", "Comedor Humanidades", "food", "restaurant-outline", "Dining hall"),
-  place("food-fast-fruit-1", "Fast Fruit (1)", "food", "nutrition-outline", "Fruit, juices and snacks"),
-  place("food-fast-fruit-2", "Fast Fruit (2)", "food", "nutrition-outline", "Fruit, juices and snacks"),
-  place("food-madison-grill", "Madison Grill", "food", "fast-food-outline", "Grill"),
-  place("food-pizza", "Pizza", "food", "pizza-outline", "Pizza"),
+  place("food-madison", "Madison Fast Grill", "food", "fast-food-outline", "Burgers and grill"),
+  place("food-chipogrill", "ChipoGrill", "food", "fast-food-outline", "Grill"),
+  place("food-king-kebab", "King Kebab", "food", "fast-food-outline", "Kebabs"),
+  place("food-flautan", "Flautan", "food", "restaurant-outline", "Mexican food"),
+  place("food-papa-johns", "Papa John's", "food", "pizza-outline", "Pizza"),
+  place("food-karma-bagel", "Karma Bagel", "food", "cafe-outline", "Bagels and coffee"),
+  place("food-mosto", "MOSTO", "food", "cafe-outline", "Coffee and drinks"),
+  place("food-yuka-pioca", "Yuka Pioca", "food", "cafe-outline", "Bubble tea and snacks"),
+  place("food-fast-fruit-1", "Fast Fruit Factory (1)", "food", "nutrition-outline", "Fruit, juices and snacks"),
+  place("food-fast-fruit-2", "Fast Fruit Factory (2)", "food", "nutrition-outline", "Fruit, juices and snacks"),
   place("food-circle-k", "Circle K", "food", "cart-outline", "Convenience store"),
-  place("food-mostovoi", "Mostovoi", "food", "cafe-outline", "Details coming soon"),
 
   // ---- Sports ----
-  place("sports-pool", "Swimming Pool", "sports", "water-outline", "Pool for swimming"),
+  place("sports-pool", "Swimming Pool", "sports", "water-outline", "Pool for swimming", POOL_RULES),
+  place("sports-track", "Tartan Track", "sports", "walk-outline", "Running track", TRACK_RULES),
+  place("sports-weight-gym", "Luis \"Luison\" Gómez López Weight Gym", "sports", "barbell-outline", "Weight training gym"),
+  place("sports-moe-williams", "Morris \"Moe\" Williams Gym", "sports", "basketball-outline", "Court for basketball and volleyball games"),
   place("sports-throwing-field", "Throwing Field", "sports", "baseball-outline", "Field for throwing sports"),
   place("sports-soccer-fields", "Soccer Fields", "sports", "football-outline", "Soccer fields"),
   place("sports-soccer-7", "Soccer 7 Field", "sports", "football-outline", "7-a-side soccer field"),
@@ -125,10 +184,12 @@ export const places: Place[] = [
   place("sports-tennis", "Tennis Courts", "sports", "tennisball-outline", "Tennis courts"),
   place("sports-outdoor-courts", "Outdoor Volleyball & Basketball Courts", "sports", "basketball-outline", "In front of the GB building"),
   place("sports-futsal", "Futsal Court", "sports", "football-outline", "Fast soccer court"),
-  place("sports-track", "Tartan Track", "sports", "walk-outline", "Running track"),
-  place("sports-templo-del-dolor", "Templo del Dolor", "sports", "american-football-outline", "Stadium for the Aztecas football games"),
-  place("sports-weight-gym", "Luis \"Luison\" Gómez López Weight Gym", "sports", "barbell-outline", "Weight training gym"),
-  place("sports-moe-williams", "Morris \"Moe\" Williams Gym", "sports", "basketball-outline", "Court for basketball and volleyball games"),
+  place("sports-templo-del-dolor", "Templo del Dolor", "sports", "american-football-outline", "Stadium for the Aztecas football games", TEMPLO_MORE),
+
+  // ---- Services ----
+  place("services-medical-center", "Medical Center", "services", "medkit-outline", "First aid and health care on campus"),
+  place("services-lost-found", "Lost & Found", "services", "search-outline", "Lost something? Ask here", LOST_FOUND_MORE),
+  place("services-atm", "ATM", "services", "card-outline", "Cash machine at the main cafeteria"),
 ];
 
 // Busca un lugar por su id (sin importar mayúsculas)
