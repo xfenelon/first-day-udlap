@@ -94,11 +94,20 @@ export default function NavigateScreen() {
       {header}
       <ScrollView contentContainerStyle={styles.content}>
         {/* Mapa */}
-        <Image source={step.map} style={styles.map} resizeMode="cover" accessibilityLabel="Campus map" />
+        {step.map && (
+          <Image source={step.map} style={styles.map} resizeMode="cover" accessibilityLabel="Campus map" />
+        )}
 
         {/* Foto del paso con flechas */}
         <View style={styles.photoBox}>
-          <Image source={step.photo} style={styles.photo} resizeMode="cover" accessibilityLabel="Photo of this step" />
+          {step.photo ? (
+            <Image source={step.photo} style={styles.photo} resizeMode="cover" accessibilityLabel="Photo of this step" />
+          ) : (
+            <View style={styles.photoPlaceholder}>
+              <Ionicons name="camera-outline" size={40} color={colors.text} />
+              <Text style={styles.placeholderText}>Photo coming soon</Text>
+            </View>
+          )}
           {!isFirst && (
             <Pressable
               onPress={() => setStepIndex(stepIndex - 1)}
@@ -179,6 +188,16 @@ const styles = StyleSheet.create({
   map: { width: "100%", height: 170, borderRadius: 14 },
   photoBox: { marginTop: 10 },
   photo: { width: "100%", height: 230, borderRadius: 14 },
+  photoPlaceholder: {
+    width: "100%",
+    height: 230,
+    borderRadius: 14,
+    backgroundColor: "#ECECDC",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+  },
+  placeholderText: { fontSize: 14, color: "#6B6B6B" },
   arrow: { position: "absolute", bottom: 8, minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
   arrowLeft: { left: 8 },
   arrowRight: { right: 8 },

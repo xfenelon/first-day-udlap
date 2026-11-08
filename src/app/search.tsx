@@ -4,16 +4,25 @@ import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors } from "../constants/theme";
+import { roomFromQuery } from "../data/campus";
 import { places } from "../data/places";
 
 export default function SearchScreen() {
   const [query, setQuery] = useState("");
 
   // Filtra mientras escribes
-  const q = query.trim().toLowerCase();
-  const results = places.filter(
-    (p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
+  const q = query.trim().toLowerCase().replace(/\s+/g, "");
+  const found = places.filter(
+    (p) =>
+      p.name.toLowerCase().replace(/\s+/g, "").includes(q) ||
+      p.description.toLowerCase().replace(/\s+/g, "").includes(q)
   );
+  // Si escriben un salón sin foto (ej. "CN 111"), se genera su ruta
+  const generated = roomFromQuery(query);
+  const results =
+     generated && found.length === 0
+      ? [generated, ...found]
+      : found;
 
   function goBack() {
     if (router.canGoBack()) {
