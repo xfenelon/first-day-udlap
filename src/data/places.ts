@@ -73,12 +73,12 @@ export const photos: Record<string, any> = {
   "building-health": require("../../assets/images/places/building-health.jpg"),
   "building-humanities": require("../../assets/images/places/building-humanities.jpg"),
   // ---- Rest zones ----
-  // "rest-library": require("../../assets/images/places/rest-library.jpg"),
-  // "rest-lake": require("../../assets/images/places/rest-lake.jpg"),
-  // "rest-couple-garden": require("../../assets/images/places/rest-couple-garden.jpg"),
-  // "rest-bonfire-garden": require("../../assets/images/places/rest-bonfire-garden.jpg"),
-  // "rest-meditation-garden": require("../../assets/images/places/rest-meditation-garden.jpg"),
-  // "rest-central-fountain": require("../../assets/images/places/rest-central-fountain.jpg"),
+  "rest-library": require("../../assets/images/places/rest-library.jpg"),
+  "rest-lake": require("../../assets/images/places/rest-lake.jpg"),
+  "rest-couple-garden": require("../../assets/images/places/rest-couple-garden.jpg"),
+  "rest-bonfire-garden": require("../../assets/images/places/rest-bonfire-garden.jpg"),
+  "rest-meditation-garden": require("../../assets/images/places/rest-meditation-garden.jpg"),
+  "rest-central-fountain": require("../../assets/images/places/rest-central-fountain.jpg"),
   // ---- Residential colleges ----
   "res-cain-murray": require("../../assets/images/places/res-cain-murray.jpg"),
   "res-ray-lindley": require("../../assets/images/places/res-ray-lindley.jpg"),
