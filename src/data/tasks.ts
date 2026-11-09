@@ -29,6 +29,15 @@ export async function loadTasks(): Promise<Task[]> {
   }
 }
 
+// Borra las tareas guardadas (para empezar de cero con cada participante)
+export async function resetTasks(): Promise<void> {
+  try {
+    await AsyncStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Si falla, no pasa nada
+  }
+}
+
 // Guarda la lista completa de tareas
 export async function saveTasks(tasks: Task[]): Promise<void> {
   try {

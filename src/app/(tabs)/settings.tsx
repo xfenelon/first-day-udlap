@@ -5,6 +5,7 @@ import { Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from "rea
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "../../constants/theme";
 import { student } from "../../data/mock";
+import { resetTasks } from "../../data/tasks";
 
 // Opciones de la lista (las mismas del prototipo)
 const OPTIONS = [
@@ -41,7 +42,8 @@ export default function SettingsScreen() {
     setMessage(`"${label}" is coming soon`);
   }
 
-  function handleLogout() {
+  async function handleLogout() {
+    await resetTasks();
     router.replace("/");
   }
 
