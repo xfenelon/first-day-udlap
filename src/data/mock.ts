@@ -15,6 +15,11 @@ export const nextClass = {
 // Lugares de la sección "Explore"
 export const exploreItems = [
   {
+    id: "classroom",
+    label: "Classrooms",
+    image: require("../../assets/images/classroom.png"),
+  },
+  {
     id: "food",
     label: "Food",
     image: require("../../assets/images/explore-food.png"),
@@ -37,7 +42,7 @@ export const exploreItems = [
   {
     id: "buildings",
     label: "Buildings",
-    image: require("../../assets/images/classroom.png"),
+    image: require("../../assets/images/places/building-ia.jpg"),
   },
   {
     id: "residential",

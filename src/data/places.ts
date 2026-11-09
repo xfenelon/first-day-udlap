@@ -73,6 +73,7 @@ export const photos: Record<string, any> = {
   "services-atm": require("../../assets/images/places/other-atm-main-cafeteria.jpg"),
   // ---- Buildings ----
   "building-ia": require("../../assets/images/places/building-ia.jpg"),
+  "building-cn": require("../../assets/images/campus/center-building.jpg"),
   "building-business": require("../../assets/images/places/building-business.jpg"),
   "building-health": require("../../assets/images/places/building-health.jpg"),
   "building-humanities": require("../../assets/images/places/building-humanities.jpg"),
@@ -161,6 +162,19 @@ const LOST_FOUND_MORE: Gallery = {
   images: [require("../../assets/images/places/other-lostobject-2.jpg")],
 };
 
+// 🗺️ Lugares dentro del Centro Social: muestran este mapa en su ruta
+const CENTRO_SOCIAL_MAP = require("../../assets/images/places/map-centro-social.jpeg");
+const IN_CENTRO_SOCIAL = [
+  "food-fast-fruit-1",
+  "food-mosto",
+  "food-papa-johns",
+  "food-small-cafeteria",
+  "food-american-cafeteria",
+  "food-yuka-pioca",
+  "food-king-kebab",
+  "services-atm",
+];
+
 // Atajo para crear lugares que todavía no tienen ruta
 function place(
   id: string,
@@ -171,9 +185,20 @@ function place(
   gallery?: Gallery
 ): Place {
   // Si ya tiene foto, la "ruta" es esa foto para reconocer el lugar
+  // Si ya tiene foto, la "ruta" es esa foto para reconocer el lugar
   const photo = photos[id];
+  const inCentroSocial = IN_CENTRO_SOCIAL.includes(id);
   const steps: RouteStep[] = photo
-    ? [{ photo, instruction: `Look for ${name}. This is what it looks like.`, phase: "class" }]
+    ? [
+        {
+          map: inCentroSocial ? CENTRO_SOCIAL_MAP : undefined,
+          photo,
+          instruction: inCentroSocial
+            ? `${name} is in the Student Center (Centro Social), highlighted on the map. This is what it looks like.`
+            : `Look for ${name}. This is what it looks like.`,
+          phase: "class",
+        },
+      ]
     : [];
   return { id, name, category, icon, description, steps, gallery };
 }
@@ -183,7 +208,28 @@ export const places: Place[] = [
   ...campusRooms,
 
   // ---- Buildings ----
-  place("building-ia", "IA Building", "buildings", "business-outline", "Academic building"),
+  {
+    ...place("building-ia", "Engineering Building (IA)", "buildings", "construct-outline", "School of Engineering · shares classrooms with CN"),
+    steps: [
+      {
+        map: require("../../assets/images/campus/map-ia.jpeg"),
+        photo: photos["building-ia"],
+        instruction: "This is the Engineering building (IA). It's the highlighted part on the map.",
+        phase: "class",
+      },
+    ],
+  },
+  {
+    ...place("building-cn", "Sciences Building (CN)", "buildings", "flask-outline", "School of Sciences · shares classrooms with IA"),
+    steps: [
+      {
+        map: require("../../assets/images/campus/map-cn.jpeg"),
+        photo: photos["building-cn"],
+        instruction: "This is the Sciences building (CN). Look for the central garden with the metal sculpture.",
+        phase: "class",
+      },
+    ],
+  },
   place("building-business", "Business Building", "buildings", "business-outline", "School of Business and Economics"),
   place("building-health", "Health Sciences Building", "buildings", "medkit-outline", "School of Health Sciences"),
   place("building-humanities", "Humanities Building", "buildings", "library-outline", "School of Arts and Humanities"),

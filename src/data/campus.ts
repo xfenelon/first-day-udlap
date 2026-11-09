@@ -4,6 +4,9 @@ import type { Place, RouteStep } from "./places";
 
 // 📸 Solo las fotos que usa la app
 const P: Record<string, any> = {
+  "cn-entrance": require("../../assets/images/campus/cn-entrance.jpeg"),
+  "map-cn": require("../../assets/images/campus/map-cn.jpeg"),
+  "map-ia": require("../../assets/images/campus/map-ia.jpeg"),
   "walk-20261105_110736": require("../../assets/images/campus/walk-20261105_110736.jpg"),
   "walk-20261105_110822": require("../../assets/images/campus/walk-20261105_110822.jpg"),
   "walk-20261105_110917": require("../../assets/images/campus/walk-20261105_110917.jpg"),
@@ -119,10 +122,24 @@ const ENTRANCE: RouteStep = {
   phase: "building",
 };
 
-// Punto de inicio para TODO el 2° piso (vista del jardín desde arriba)
+// Entrada del edificio CN (la de la bandera): inicio para CN114–CN124
+const CN_ENTRANCE: RouteStep = {
+  photo: P["cn-entrance"],
+  instruction: "Go to the entrance of the CN building, the one with the Mexican flag. The labs are along the brick corridor.",
+  phase: "building",
+};
+
+// Punto de inicio del 2° piso (vista del jardín desde arriba)
 const START_2: RouteStep = {
   photo: P["walk-20261105_111055"],
   instruction: "Go up to the 2nd floor. From the balcony you will see the central garden below.",
+  phase: "building",
+};
+
+// 2° piso de CN: desde el balcón solo hay que caminar de frente
+const START_2_CN: RouteStep = {
+  photo: P["walk-20261105_111055"],
+  instruction: "Go up to the 2nd floor. From this point, walk straight ahead along the corridor: the CN classrooms are on this side.",
   phase: "building",
 };
 
@@ -142,12 +159,12 @@ const CENTER: RouteStep = {
 // Pasillo del ala IA en el 2° piso (dos vistas)
 const IA_CORRIDOR_FROM_201: RouteStep = {
   photo: P["corridor-ia"],
-  instruction: "Coming from CN201? Walk straight into the IA corridor.",
+  instruction: "If you are coming from CN201, walk straight into the IA corridor.",
   phase: "class",
 };
 const IA_CORRIDOR_FROM_220: RouteStep = {
   photo: P["corridor-ia-2"],
-  instruction: "Coming from CN220? This is the IA corridor seen from that side.",
+  instruction: "If you are coming from CN220, this is the view of the IA corridor from that side.",
   phase: "class",
 };
 
@@ -171,15 +188,19 @@ export function makeRoom(code: string, wing: Wing, opts: RoomOptions = {}): Plac
 
   // 2° piso: empieza en el balcón del jardín. Planta baja: entrada principal + ala
   const nearCenter = wing === "cn" && floor === 1 && Number(num.replace(/\D/g, "")) <= 111;
-  const firstStep = floor === 2 ? START_2 : nearCenter ? CENTER : ENTRANCE;
+  const firstStep = floor === 2 ? (wing === "cn" ? START_2_CN : START_2) : nearCenter ? CENTER : wing === "cn" ? CN_ENTRANCE : ENTRANCE;
   const steps: RouteStep[] =
     floor === 2
       ? wing === "ia"
         ? [START_2, IA_CORRIDOR_FROM_201, IA_CORRIDOR_FROM_220]
-        : [START_2, HALL_2]
+        : wing === "cn"
+          ? [START_2_CN]
+          : [START_2, HALL_2]
       : nearCenter
         ? [CENTER]
-        : [ENTRANCE, { photo: w.photo, instruction: w.instruction, phase: "building" }];
+        : wing === "cn"
+          ? [CN_ENTRANCE]
+          : [ENTRANCE, { photo: w.photo, instruction: w.instruction, phase: "building" }];
   if (opts.approach && floor === 1) {
     steps.splice(2, 0, { photo: opts.approach, instruction: `Look for this side of the building: ${code} is here.`, phase: "building" });
   }
@@ -194,6 +215,10 @@ export function makeRoom(code: string, wing: Wing, opts: RoomOptions = {}): Plac
       phase: "class",
     });
   }
+
+  // Mapa satelital del edificio arriba del primer paso
+  const map = wing === "ia" ? P["map-ia"] : wing === "cn" ? P["map-cn"] : undefined;
+  if (map) steps[0] = { ...steps[0], map };
 
   return {
     id: opts.id ?? code,

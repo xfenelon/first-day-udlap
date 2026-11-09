@@ -9,7 +9,8 @@ import { CATEGORIES, Category, photos, Place, places } from "../data/places";
 // Tarjeta de un lugar: foto (o mockup), nombre, "Take me there" y galería opcional
 function PlaceCard({ item }: { item: Place }) {
   const [open, setOpen] = useState(false);
-  const photo = photos[item.id];
+  // Foto del lugar; si no tiene, usa la última foto de su ruta (la puerta del salón)
+  const photo = photos[item.id] ?? item.steps[item.steps.length - 1]?.photo;
 
   return (
     <View style={styles.card}>
