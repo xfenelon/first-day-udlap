@@ -3,7 +3,7 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../../constants/theme";
+import { colors, fonts } from "../../constants/theme";
 import { nextClass, student } from "../../data/mock";
 import { Task, loadTasks } from "../../data/tasks";
 
@@ -82,10 +82,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 10,
   },
-  topBarText: { fontSize: 14, color: colors.text },
+  topBarText: { fontSize: 14, fontFamily: fonts.regular, color: colors.text },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontFamily: fonts.title,
     color: colors.text,
     marginTop: 20,
     marginBottom: 10,
@@ -99,10 +99,10 @@ const styles = StyleSheet.create({
   },
   taskCard: { marginBottom: 10 },
   row: { flexDirection: "row", alignItems: "center", marginBottom: 4 },
-  cardLabel: { fontSize: 14, color: colors.text, marginLeft: 6 },
-  cardTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
-  cardText: { fontSize: 15, color: colors.text, marginTop: 2 },
-  alertText: { color: colors.alert, fontWeight: "600" },
+  cardLabel: { fontSize: 14, fontFamily: fonts.regular, color: colors.text, marginLeft: 6 },
+  cardTitle: { fontSize: 16, fontFamily: fonts.semibold, color: colors.text },
+  cardText: { fontSize: 15, fontFamily: fonts.regular, color: colors.text, marginTop: 2 },
+  alertText: { color: colors.alert, fontFamily: fonts.semibold },
   goButton: {
     alignSelf: "flex-end",
     backgroundColor: colors.success,
@@ -112,5 +112,5 @@ const styles = StyleSheet.create({
     minHeight: 44,
     marginTop: 8,
   },
-  goButtonText: { color: "#FFFFFF", fontSize: 16, fontWeight: "600" },
+  goButtonText: { color: "#FFFFFF", fontSize: 16, fontFamily: fonts.semibold },
 });

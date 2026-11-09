@@ -8,3 +8,9 @@ export const colors = {
   success: "#44AA99",    // completado / botones "Go Now"
   decorative: "#C344AE", // decorativo
 };
+
+export const fonts = {
+  regular: "LexendDeca_400Regular",
+  semibold: "LexendDeca_600SemiBold",
+  title: "Antonio_700Bold",
+};

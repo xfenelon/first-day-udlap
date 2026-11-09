@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../constants/theme";
+import { colors, fonts } from "../constants/theme";
 import { roomFromQuery } from "../data/campus";
 import { places } from "../data/places";
 
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     marginLeft: 4,
   },
-  input: { flex: 1, fontSize: 16, color: colors.text, marginLeft: 8, height: "100%" },
+  input: { flex: 1, fontSize: 16, fontFamily: fonts.regular, color: colors.text, marginLeft: 8, height: "100%" },
   list: { paddingHorizontal: 20, paddingBottom: 24 },
   row: {
     flexDirection: "row",
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     borderBottomColor: "#E0E0D0",
   },
   rowInfo: { flex: 1, marginLeft: 12 },
-  rowTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
+  rowTitle: { fontSize: 16, fontFamily: fonts.semibold, color: colors.text },
   rowSub: { fontSize: 13, color: "#6B6B6B", marginTop: 2 },
-  empty: { fontSize: 15, color: colors.text, textAlign: "center", marginTop: 24 },
+  empty: { fontSize: 15, fontFamily: fonts.regular, color: colors.text, textAlign: "center", marginTop: 24 },
 });

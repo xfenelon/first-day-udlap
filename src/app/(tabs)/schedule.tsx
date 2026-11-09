@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../../constants/theme";
+import { colors, fonts } from "../../constants/theme";
 import { student } from "../../data/mock";
 import { classes, ClassItem, DAY_LABELS, DAY_NAMES, formatTime } from "../../data/schedule";
 
@@ -149,8 +149,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 10,
   },
-  topBarText: { fontSize: 14, color: colors.text },
-  title: { fontSize: 22, fontWeight: "bold", color: colors.text, marginBottom: 12 },
+  topBarText: { fontSize: 14, fontFamily: fonts.regular, color: colors.text },
+  title: { fontSize: 22, fontFamily: fonts.title, color: colors.text, marginBottom: 12 },
   calendar: {
     borderWidth: 1.5,
     borderColor: colors.text,
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: "center",
     fontSize: 14,
-    fontWeight: "bold",
+    fontFamily: fonts.title,
     color: colors.text,
   },
   dayCol: {
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   classBlockSelected: { borderWidth: 2.5, borderColor: colors.alert },
-  blockText: { fontSize: 10, fontWeight: "600", color: colors.text, textAlign: "center" },
+  blockText: { fontSize: 10, fontFamily: fonts.semibold, color: colors.text, textAlign: "center" },
   detailCard: {
     marginTop: 16,
     borderWidth: 1,
@@ -206,9 +206,9 @@ const styles = StyleSheet.create({
   },
   colorTag: { width: 40, height: 6, borderRadius: 3, marginBottom: 8 },
   detailCode: { fontSize: 14, color: "#6B6B6B" },
-  detailName: { fontSize: 18, fontWeight: "bold", color: colors.text, marginBottom: 10 },
+  detailName: { fontSize: 18, fontFamily: fonts.title, color: colors.text, marginBottom: 10 },
   detailRow: { flexDirection: "row", alignItems: "center", marginTop: 6 },
-  detailText: { fontSize: 15, color: colors.text, marginLeft: 8, flexShrink: 1 },
+  detailText: { fontSize: 15, fontFamily: fonts.regular, color: colors.text, marginLeft: 8, flexShrink: 1 },
   goButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -222,6 +222,6 @@ const styles = StyleSheet.create({
     marginTop: 14,
     gap: 6,
   },
-  goButtonText: { color: "#FFFFFF", fontSize: 16, fontWeight: "600" },
-  hint: { fontSize: 15, color: colors.text, textAlign: "center", marginTop: 16 },
+  goButtonText: { color: "#FFFFFF", fontSize: 16, fontFamily: fonts.semibold },
+  hint: { fontSize: 15, fontFamily: fonts.regular, color: colors.text, textAlign: "center", marginTop: 16 },
 });

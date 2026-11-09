@@ -1,15 +1,15 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-    Image,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput
 } from "react-native";
-import { colors } from "../constants/theme";
+import { colors, fonts } from "../constants/theme";
 
 export default function LoginScreen() {
   const [studentId, setStudentId] = useState("");
@@ -62,7 +62,7 @@ export default function LoginScreen() {
       </Pressable>
 
       <Image
-        source={require("../../assets/images/bear.png")}
+        source={require("../../assets/images/bear-wave.gif")}
         style={styles.bear}
         resizeMode="contain"
         accessibilityLabel="Bear mascot waving"
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#FFFFFF",
     fontSize: 16,
-    fontWeight: "600",
+    fontFamily: fonts.semibold,
   },
   bear: {
     width: 200,

@@ -3,7 +3,7 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../../constants/theme";
+import { colors, fonts } from "../../constants/theme";
 import { student } from "../../data/mock";
 import { Task, loadTasks, saveTasks } from "../../data/tasks";
 
@@ -127,16 +127,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 10,
   },
-  topBarText: { fontSize: 14, color: colors.text },
+  topBarText: { fontSize: 14, fontFamily: fonts.regular, color: colors.text },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginTop: 8,
   },
-  title: { fontSize: 22, fontWeight: "bold", color: colors.text },
+  title: { fontSize: 22, fontFamily: fonts.title, color: colors.text },
   addButton: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
-  progressText: { fontSize: 14, color: colors.text, marginTop: 8, marginBottom: 6 },
+  progressText: { fontSize: 14, fontFamily: fonts.regular, color: colors.text, marginTop: 8, marginBottom: 6 },
   progressTrack: {
     flexDirection: "row",
     height: 12,
@@ -153,11 +153,11 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: colors.background,
   },
-  emptyText: { fontSize: 16, color: colors.text, textAlign: "center", marginVertical: 16 },
+  emptyText: { fontSize: 16, fontFamily: fonts.regular, color: colors.text, textAlign: "center", marginVertical: 16 },
   taskRow: { flexDirection: "row", alignItems: "center", marginBottom: 6 },
   checkArea: { flex: 1, flexDirection: "row", alignItems: "center", minHeight: 48 },
   taskInfo: { flex: 1, marginLeft: 10 },
-  taskTitle: { fontSize: 16, color: colors.text },
+  taskTitle: { fontSize: 16, fontFamily: fonts.regular, color: colors.text },
   taskTitleDone: { textDecorationLine: "line-through", color: "#8A8A8A" },
   taskMeta: { fontSize: 13, color: "#6B6B6B", marginTop: 2 },
   deleteButton: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },

@@ -6,10 +6,7 @@ const downloads = path.join(process.env.USERPROFILE, "Downloads");
 const dst = path.join(downloads, "fotos-app");
 
 // Busca todas las carpetas en Descargas que empiecen con "Class"
-const sources = fs
-  .readdirSync(downloads, { withFileTypes: true })
-  .filter((e) => e.isDirectory() && e.name.startsWith("Class"))
-  .map((e) => path.join(downloads, e.name));
+const sources = [path.join(downloads, "fotos-campus", "Class")];
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

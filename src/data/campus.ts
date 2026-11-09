@@ -18,6 +18,9 @@ const P: Record<string, any> = {
   "cn102": require("../../assets/images/campus/cn102.jpg"),
   "cn103": require("../../assets/images/campus/cn103.jpg"),
   "cn104": require("../../assets/images/campus/cn104.jpg"),
+  "cn108": require("../../assets/images/campus/cn108.jpg"),
+  "cn109": require("../../assets/images/campus/cn109.jpg"),
+  "cn110": require("../../assets/images/campus/cn110.jpg"),
   "cn114": require("../../assets/images/campus/cn114.jpg"),
   "cn115": require("../../assets/images/campus/cn115.jpg"),
   "cn116": require("../../assets/images/campus/cn116.jpg"),
@@ -29,17 +32,50 @@ const P: Record<string, any> = {
   "cn121a": require("../../assets/images/campus/cn121a.jpg"),
   "cn122": require("../../assets/images/campus/cn122.jpg"),
   "cn124": require("../../assets/images/campus/cn124.jpg"),
+  "cn201": require("../../assets/images/campus/cn201.jpg"),
+  "cn218": require("../../assets/images/campus/cn218.jpg"),
+  "cn220": require("../../assets/images/campus/cn220.jpg"),
+  "cn221": require("../../assets/images/campus/cn221.jpg"),
+  "cn223": require("../../assets/images/campus/cn223.jpg"),
+  "cn225": require("../../assets/images/campus/cn225.jpg"),
+  "cn237": require("../../assets/images/campus/cn237.jpg"),
+  "center-building": require("../../assets/images/campus/center-building.jpg"),
+  "corridor-ia-2": require("../../assets/images/campus/corridor-ia-2.jpg"),
+  "corridor-ia": require("../../assets/images/campus/corridor-ia.jpg"),
+  "ia102": require("../../assets/images/campus/ia102.jpg"),
   "ia103": require("../../assets/images/campus/ia103.jpg"),
   "ia103-2": require("../../assets/images/campus/ia103-2.jpg"),
   "ia105": require("../../assets/images/campus/ia105.jpg"),
   "ia108": require("../../assets/images/campus/ia108.jpg"),
+  "ia111": require("../../assets/images/campus/ia111.jpg"),
   "ia120": require("../../assets/images/campus/ia120.jpg"),
   "ia120-2": require("../../assets/images/campus/ia120-2.jpg"),
   "ia121": require("../../assets/images/campus/ia121.jpg"),
   "ia121-2": require("../../assets/images/campus/ia121-2.jpg"),
+  "ia205-5": require("../../assets/images/campus/ia205-5.jpg"),
+  "ia206": require("../../assets/images/campus/ia206.jpg"),
+  "ia207": require("../../assets/images/campus/ia207.jpg"),
+  "ia209": require("../../assets/images/campus/ia209.jpg"),
+  "ia210": require("../../assets/images/campus/ia210.jpg"),
+  "ia211": require("../../assets/images/campus/ia211.jpg"),
+  "ia212": require("../../assets/images/campus/ia212.jpg"),
+  "ia213": require("../../assets/images/campus/ia213.jpg"),
+  "ia214": require("../../assets/images/campus/ia214.jpg"),
   "ia215": require("../../assets/images/campus/ia215.jpg"),
   "ia219": require("../../assets/images/campus/ia219.jpg"),
-  "ia225": require("../../assets/images/campus/ia225.jpg"),
+  "ia234": require("../../assets/images/campus/ia234.jpg"),
+  "ia235": require("../../assets/images/campus/ia235.jpg"),
+  "ia236": require("../../assets/images/campus/ia236.jpg"),
+  "ia237": require("../../assets/images/campus/ia237.jpg"),
+  "ia238": require("../../assets/images/campus/ia238.jpg"),
+  "ia239": require("../../assets/images/campus/ia239.jpg"),
+  "ia240": require("../../assets/images/campus/ia240.jpg"),
+  "ia241": require("../../assets/images/campus/ia241.jpg"),
+  "ia242": require("../../assets/images/campus/ia242.jpg"),
+  "ia243": require("../../assets/images/campus/ia243.jpg"),
+  "ia244": require("../../assets/images/campus/ia244.jpg"),
+  "ia245": require("../../assets/images/campus/ia245.jpg"),
+  "ia253": require("../../assets/images/campus/ia253.jpg"),
   "la-laboratorio-de-ingeniera-civil": require("../../assets/images/campus/la-laboratorio-de-ingeniera-civil.jpg"),
   "la101": require("../../assets/images/campus/la101.jpg"),
   "la102": require("../../assets/images/campus/la102.jpg"),
@@ -63,17 +99,17 @@ const WINGS: Record<Wing, { label: string; photo: any; instruction: string }> = 
   cn: {
     label: "CN wing (Sciences)",
     photo: P.cn102,
-    instruction: "Walk along the brick corridor of the CN wing. Look for the orange “MAT” letters on the wall.",
+    instruction: "Head to the CN building, right next to the Auditorium (AU). Look for the orange “MAT” letters on the brick wall.",
   },
   ia: {
     label: "IA wing (Engineering)",
     photo: P["ia103-2"],
-    instruction: "Cross the garden toward the IA wing, the two-story arcade facing the lawn.",
+    instruction: "Go to the IA building, between LA and TI. There’s a cafeteria right in front of it.",
   },
   la: {
     label: "LA wing (Engineering labs)",
     photo: P["la104-2"],
-    instruction: "Follow the arcade with the round arches until you reach the LA labs.",
+    instruction: "Go to the LA building, next to AG and the cafeteria. Follow the round arches to the labs.",
   },
 };
 
@@ -96,6 +132,25 @@ const HALL_2: RouteStep = {
   phase: "class",
 };
 
+// Centro del edificio: CN101–CN104 y hasta CN111 quedan a la derecha
+const CENTER: RouteStep = {
+  photo: P["center-building"],
+  instruction: "Go to the central garden of the Science & Engineering building, where the metal sculpture is. Classrooms CN101 to CN111 are along the corridor on your right.",
+  phase: "building",
+};
+
+// Pasillo del ala IA en el 2° piso (dos vistas)
+const IA_CORRIDOR_FROM_201: RouteStep = {
+  photo: P["corridor-ia"],
+  instruction: "Coming from CN201? Walk straight into the IA corridor.",
+  phase: "class",
+};
+const IA_CORRIDOR_FROM_220: RouteStep = {
+  photo: P["corridor-ia-2"],
+  instruction: "Coming from CN220? This is the IA corridor seen from that side.",
+  phase: "class",
+};
+
 type RoomOptions = {
   door?: any; // foto de la puerta
   approach?: any; // foto extra antes de la puerta (vista del edificio)
@@ -115,10 +170,16 @@ export function makeRoom(code: string, wing: Wing, opts: RoomOptions = {}): Plac
   const w = WINGS[wing];
 
   // 2° piso: empieza en el balcón del jardín. Planta baja: entrada principal + ala
+  const nearCenter = wing === "cn" && floor === 1 && Number(num.replace(/\D/g, "")) <= 111;
+  const firstStep = floor === 2 ? START_2 : nearCenter ? CENTER : ENTRANCE;
   const steps: RouteStep[] =
     floor === 2
-      ? [START_2, HALL_2]
-      : [ENTRANCE, { photo: w.photo, instruction: w.instruction, phase: "building" }];
+      ? wing === "ia"
+        ? [START_2, IA_CORRIDOR_FROM_201, IA_CORRIDOR_FROM_220]
+        : [START_2, HALL_2]
+      : nearCenter
+        ? [CENTER]
+        : [ENTRANCE, { photo: w.photo, instruction: w.instruction, phase: "building" }];
   if (opts.approach && floor === 1) {
     steps.splice(2, 0, { photo: opts.approach, instruction: `Look for this side of the building: ${code} is here.`, phase: "building" });
   }
@@ -128,7 +189,7 @@ export function makeRoom(code: string, wing: Wing, opts: RoomOptions = {}): Plac
   } else {
     // Sin foto de la puerta todavía: solo la foto 1 del piso + un mockup
     steps.length = 0;
-    steps.push(floor === 2 ? START_2 : ENTRANCE, {
+    steps.push(firstStep, {
       instruction: `${code} is on the ${floor === 2 ? "2nd floor" : "ground floor"} of the ${w.label}. Check the number on each door. (Photo coming soon)`,
       phase: "class",
     });
@@ -173,33 +234,52 @@ export const campusRooms: Place[] = [
   makeRoom("CN122", "cn", { door: P.cn122 }),
   makeRoom("CN124", "cn", { door: P.cn124 }),
   // Salones del Anexo 1 sin foto de puerta (foto 1 del piso + mockup)
-  makeRoom("CN108", "cn"),
-  makeRoom("CN109", "cn"),
-  makeRoom("CN110", "cn"),
-  makeRoom("CN201", "cn"),
-  makeRoom("CN220", "cn"),
-  makeRoom("CN221", "cn"),
-  makeRoom("CN223", "cn"),
-  makeRoom("CN235", "cn"),
-  makeRoom("CN237", "cn"),
+  makeRoom("CN108", "cn", { door: P.cn108 }),
+  makeRoom("CN109", "cn", { door: P.cn109 }),
+  makeRoom("CN110", "cn", { door: P.cn110 }),
+  makeRoom("CN201", "cn", { door: P.cn201 }),
+  makeRoom("CN218", "cn", { door: P.cn218 }),
+  makeRoom("CN220", "cn", { door: P.cn220 }),
+  makeRoom("CN221", "cn", { door: P.cn221 }),
+  makeRoom("CN223", "cn", { door: P.cn223 }),
+ 
+  makeRoom("CN237", "cn", { door: P.cn237 }),
+  makeRoom("CN235", "cn", { door: P.cn225 }), // la foto se llama cn225 pero es CN235
 
   makeRoom("Biomedical Systems Lab", "cn", { id: "biomedical-lab", door: P["walk-20261105_111126"], lab: true, floor: 1 }),
 
   // ---- IA wing (Engineering) ----
   // Salones del Anexo 1 sin foto de puerta
-  makeRoom("IA101", "ia"),
-  makeRoom("IA104", "ia"),
-  makeRoom("IA109", "ia"),
-  makeRoom("IA122", "ia"),
-  makeRoom("IA204", "ia"),
-  makeRoom("IA205", "ia"),
-  makeRoom("IA206", "ia"),
-  makeRoom("IA209", "ia"),
-  makeRoom("IA210", "ia"),
-  makeRoom("IA211", "ia"),
-  makeRoom("IA212", "ia"),
-  makeRoom("IA213", "ia"),
-  makeRoom("IA214", "ia"),
+
+
+  makeRoom("IA102", "ia", { door: P.ia102 }),
+  makeRoom("IA111", "ia", { door: P.ia111 }),
+  makeRoom("IA206", "ia", { door: P.ia206 }),
+  makeRoom("IA207", "ia", { door: P.ia207 }),
+  makeRoom("IA209", "ia", { door: P.ia209 }),
+  makeRoom("IA210", "ia", { door: P.ia210 }),
+  makeRoom("IA211", "ia", { door: P.ia211 }),
+  makeRoom("IA212", "ia", { door: P.ia212 }),
+  makeRoom("IA213", "ia", { door: P.ia213 }),
+  makeRoom("IA214", "ia", { door: P.ia214 }),
+  makeRoom("IA234", "ia", { door: P.ia234 }),
+  makeRoom("IA235", "ia", { door: P.ia235 }),
+  makeRoom("IA236", "ia", { door: P.ia236 }),
+  makeRoom("IA237", "ia", { door: P.ia237 }),
+  makeRoom("IA238", "ia", { door: P.ia238 }),
+  makeRoom("IA239", "ia", { door: P.ia239 }),
+  makeRoom("IA240", "ia", { door: P.ia240 }),
+  makeRoom("IA241", "ia", { door: P.ia241 }),
+  makeRoom("IA242", "ia", { door: P.ia242 }),
+  makeRoom("IA243", "ia", { door: P.ia243 }),
+  makeRoom("IA244", "ia", { door: P.ia244 }),
+  makeRoom("IA245", "ia", { door: P.ia245 }),
+  makeRoom("IA205", "ia", {
+    door: P["ia205-5"],
+    name: "School of Engineering (Escuela de Ingeniería)",
+    kind: "Office",
+  }),
+  makeRoom("IA253", "ia", { door: P.ia253, name: "Research & Development Lab", lab: true }),
   makeRoom("IA103", "ia", { door: P.ia103 }),
   makeRoom("IA105", "ia", { door: P.ia105 }),
   makeRoom("IA108", "ia", { door: P.ia108 }),
@@ -237,9 +317,7 @@ export const campusRooms: Place[] = [
   makeRoom("LA115-116", "la", { id: "LA115", door: P.la115, lab: true, extra: "LA115 & LA116" }),
   makeRoom("LA117", "la", { door: P.la117, name: "Electrical & Electronics Competency Center", lab: true }),
   makeRoom("LA118", "la", { door: P.la118, name: "Geotechnics Lab", lab: true }),
-  makeRoom("LA205", "la"),
-  makeRoom("LA206", "la"),
-  makeRoom("LA207", "la"),
+
   makeRoom("LA209", "la", { door: P.la209 }),
   makeRoom("LA212", "la", { door: P.la212 }),
   makeRoom("LA213", "la", { door: P.la213 }),

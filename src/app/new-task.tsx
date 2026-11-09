@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../constants/theme";
+import { colors, fonts } from "../constants/theme";
 import { loadTasks, saveTasks } from "../data/tasks";
 
 // Opciones predefinidas (prevención de errores)
@@ -126,9 +126,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 8,
   },
-  title: { fontSize: 22, fontWeight: "bold", color: colors.text },
+  title: { fontSize: 22, fontFamily: fonts.title, color: colors.text },
   closeButton: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
-  label: { fontSize: 16, fontWeight: "600", color: colors.text, marginTop: 20, marginBottom: 8 },
+  label: { fontSize: 16, fontFamily: fonts.semibold, color: colors.text, marginTop: 20, marginBottom: 8 },
   input: {
     height: 48,
     backgroundColor: "#FFFFFF",
@@ -150,8 +150,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
   },
   chipSelected: { backgroundColor: colors.text },
-  chipText: { fontSize: 15, color: colors.text },
-  chipTextSelected: { color: "#FFFFFF", fontWeight: "600" },
+  chipText: { fontSize: 15, fontFamily: fonts.regular, color: colors.text },
+  chipTextSelected: { color: "#FFFFFF", fontFamily: fonts.semibold },
   saveButton: {
     marginTop: 32,
     backgroundColor: colors.success,
@@ -161,5 +161,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   saveButtonDisabled: { opacity: 0.4 },
-  saveButtonText: { color: "#FFFFFF", fontSize: 17, fontWeight: "600" },
+  saveButtonText: { color: "#FFFFFF", fontSize: 17, fontFamily: fonts.semibold },
 });

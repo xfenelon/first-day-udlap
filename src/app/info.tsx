@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../constants/theme";
+import { colors, fonts } from "../constants/theme";
 import { student } from "../data/mock";
 
 type Item = {
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   backButton: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 20, fontWeight: "bold", color: colors.text, marginLeft: 8, flexShrink: 1 },
+  title: { fontSize: 20, fontFamily: fonts.title, color: colors.text, marginLeft: 8, flexShrink: 1 },
   content: { paddingHorizontal: 20, paddingBottom: 24 },
   introBox: {
     flexDirection: "row",
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   bear: { width: 70, height: 80 },
-  introText: { flex: 1, fontSize: 16, color: colors.text, marginLeft: 12, lineHeight: 22 },
+  introText: { flex: 1, fontSize: 16, fontFamily: fonts.regular, color: colors.text, marginLeft: 12, lineHeight: 22 },
   itemCard: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -186,6 +186,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
   },
   itemInfo: { flex: 1, marginLeft: 12 },
-  itemTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
-  itemText: { fontSize: 15, color: colors.text, marginTop: 2, lineHeight: 21 },
+  itemTitle: { fontSize: 16, fontFamily: fonts.semibold, color: colors.text },
+  itemText: { fontSize: 15, fontFamily: fonts.regular, color: colors.text, marginTop: 2, lineHeight: 21 },
 });

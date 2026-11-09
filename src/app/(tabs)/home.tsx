@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../../constants/theme";
+import { colors, fonts } from "../../constants/theme";
 import { exploreItems, nextClass, student } from "../../data/mock";
 
 export default function HomeScreen() {
@@ -18,7 +18,7 @@ export default function HomeScreen() {
         {/* Saludo del oso */}
         <View style={styles.greeting}>
           <Image
-            source={require("../../../assets/images/bear.png")}
+            source={require("../../../assets/images/bear-wave.gif")}
             style={styles.bear}
             resizeMode="contain"
             accessibilityLabel="Bear mascot"
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontFamily: fonts.title,
     color: colors.text,
     marginTop: 24,
     marginBottom: 10,
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   goButtonText: {
     color: "#FFFFFF",
     fontSize: 16,
-    fontWeight: "600",
+    fontFamily: fonts.semibold,
   },
   exploreItem: {
     marginRight: 14,

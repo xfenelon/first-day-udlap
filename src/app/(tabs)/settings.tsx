@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../../constants/theme";
+import { colors, fonts } from "../../constants/theme";
 import { student } from "../../data/mock";
 
 // Opciones de la lista (las mismas del prototipo)
@@ -113,8 +113,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 10,
   },
-  topBarText: { fontSize: 14, color: colors.text },
-  title: { fontSize: 22, fontWeight: "bold", color: colors.text, marginBottom: 12 },
+  topBarText: { fontSize: 14, fontFamily: fonts.regular, color: colors.text },
+  title: { fontSize: 22, fontFamily: fonts.title, color: colors.text, marginBottom: 12 },
   profileCard: {
     flexDirection: "row",
     alignItems: "center",
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   avatar: { width: 56, height: 60, marginRight: 12 },
-  profileName: { fontSize: 18, fontWeight: "bold", color: colors.text },
+  profileName: { fontSize: 18, fontFamily: fonts.title, color: colors.text },
   profileId: { fontSize: 14, color: "#6B6B6B", marginTop: 2 },
   list: {
     borderWidth: 1,
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   rowBorder: { borderBottomWidth: 1, borderBottomColor: "#EEEEEE" },
-  rowText: { flex: 1, fontSize: 16, color: colors.text, marginLeft: 12 },
+  rowText: { flex: 1, fontSize: 16, fontFamily: fonts.regular, color: colors.text, marginLeft: 12 },
   messageBox: {
     flexDirection: "row",
     alignItems: "center",
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: "#E8F4FA",
   },
-  messageText: { fontSize: 15, color: colors.text, marginLeft: 8, flexShrink: 1 },
+  messageText: { fontSize: 15, fontFamily: fonts.regular, color: colors.text, marginLeft: 8, flexShrink: 1 },
   logoutButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -163,5 +163,5 @@ const styles = StyleSheet.create({
     borderColor: colors.alert,
     backgroundColor: "#FFFFFF",
   },
-  logoutText: { fontSize: 16, fontWeight: "600", color: colors.alert, marginLeft: 8 },
+  logoutText: { fontSize: 16, fontFamily: fonts.semibold, color: colors.alert, marginLeft: 8 },
 });

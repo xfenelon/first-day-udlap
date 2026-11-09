@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../constants/theme";
+import { colors, fonts } from "../constants/theme";
 import { findPlace } from "../data/places";
 
 export default function NavigateScreen() {
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     backgroundColor: "#FFFFFF",
   },
-  placeChipText: { fontSize: 16, fontWeight: "600", color: colors.text },
+  placeChipText: { fontSize: 16, fontFamily: fonts.semibold, color: colors.text },
   content: { paddingHorizontal: 16, paddingBottom: 24 },
   map: { width: "100%", height: 170, borderRadius: 14 },
   photoBox: { marginTop: 10 },
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   arrowLeft: { left: 8 },
   arrowRight: { right: 8 },
   stepCounter: { fontSize: 13, color: "#6B6B6B", marginTop: 12 },
-  instruction: { fontSize: 17, color: colors.text, marginTop: 4, lineHeight: 24 },
+  instruction: { fontSize: 17, fontFamily: fonts.regular, color: colors.text, marginTop: 4, lineHeight: 24 },
   bottomRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     borderColor: colors.text,
     backgroundColor: "#FFFFFF",
   },
-  secondaryButtonText: { fontSize: 15, fontWeight: "600", color: colors.text },
+  secondaryButtonText: { fontSize: 15, fontFamily: fonts.semibold, color: colors.text },
   floorTag: {
     flexDirection: "row",
     alignItems: "center",
@@ -244,10 +244,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  primaryButtonText: { color: "#FFFFFF", fontSize: 16, fontWeight: "600" },
+  primaryButtonText: { color: "#FFFFFF", fontSize: 16, fontFamily: fonts.semibold },
   centered: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 32, gap: 12 },
   bearMedium: { width: 150, height: 170 },
   bearBig: { width: 200, height: 230 },
-  bigText: { fontSize: 22, fontWeight: "bold", color: colors.text, textAlign: "center" },
-  smallText: { fontSize: 16, color: colors.text, textAlign: "center", marginBottom: 8 },
+  bigText: { fontSize: 22, fontFamily: fonts.title, color: colors.text, textAlign: "center" },
+  smallText: { fontSize: 16, fontFamily: fonts.regular, color: colors.text, textAlign: "center", marginBottom: 8 },
 });

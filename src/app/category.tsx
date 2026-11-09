@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors } from "../constants/theme";
+import { colors, fonts } from "../constants/theme";
 import { CATEGORIES, Category, photos, Place, places } from "../data/places";
 
 // Tarjeta de un lugar: foto (o mockup), nombre, "Take me there" y galería opcional
@@ -104,9 +104,9 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   header: { flexDirection: "row", alignItems: "center", paddingHorizontal: 12, paddingVertical: 8 },
   backButton: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 20, fontWeight: "bold", color: colors.text, marginLeft: 8, flexShrink: 1 },
+  title: { fontSize: 20, fontFamily: fonts.title, color: colors.text, marginLeft: 8, flexShrink: 1 },
   content: { paddingHorizontal: 20, paddingBottom: 24 },
-  intro: { fontSize: 16, color: colors.text, marginBottom: 14 },
+  intro: { fontSize: 16, fontFamily: fonts.regular, color: colors.text, marginBottom: 14 },
   card: {
     borderWidth: 1,
     borderColor: "#CFCFC0",
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   placeholderText: { fontSize: 14, color: "#6B6B6B" },
   cardBody: { flexDirection: "row", alignItems: "center", padding: 12, gap: 10 },
   cardInfo: { flex: 1 },
-  cardTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
+  cardTitle: { fontSize: 16, fontFamily: fonts.semibold, color: colors.text },
   cardText: { fontSize: 14, color: "#6B6B6B", marginTop: 2 },
   goButton: {
     flexDirection: "row",
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     minHeight: 44,
   },
-  goButtonText: { color: "#FFFFFF", fontSize: 14, fontWeight: "600" },
+  goButtonText: { color: "#FFFFFF", fontSize: 14, fontFamily: fonts.semibold },
   galleryButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -147,6 +147,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: "#EEEEEE",
   },
-  galleryButtonText: { fontSize: 15, fontWeight: "600", color: colors.text },
+  galleryButtonText: { fontSize: 15, fontFamily: fonts.semibold, color: colors.text },
   galleryImage: { width: "100%", height: 420, backgroundColor: "#F4F4F4", marginBottom: 6 },
 });
