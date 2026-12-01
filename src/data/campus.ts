@@ -4,6 +4,25 @@ import type { Place, RouteStep } from "./places";
 
 // 📸 Solo las fotos que usa la app
 const P: Record<string, any> = {
+  "cnentrya": require("../../assets/images/campus/cnentrya.jpg"),
+  "walk-20261122_120432": require("../../assets/images/campus/walk-20261122_120432.jpg"),
+  "walk-20261122_120542": require("../../assets/images/campus/walk-20261122_120542.jpg"),
+  "walk-20261122_120129": require("../../assets/images/campus/walk-20261122_120129.jpg"),
+  "walk-20261122_120146": require("../../assets/images/campus/walk-20261122_120146.jpg"),
+  "walk-20261122_120139": require("../../assets/images/campus/walk-20261122_120139.jpg"),
+  "walk-20261122_120242": require("../../assets/images/campus/walk-20261122_120242.jpg"),
+  "walk-20261122_121138": require("../../assets/images/campus/walk-20261122_121138.jpg"),
+  "walk-20261122_120806": require("../../assets/images/campus/walk-20261122_120806.jpg"),
+  "walk-20261122_120642": require("../../assets/images/campus/walk-20261122_120642.jpg"),
+  "walk-20261122_121436": require("../../assets/images/campus/walk-20261122_121436.jpg"),
+  "walk-20261122_121315": require("../../assets/images/campus/walk-20261122_121315.jpg"),
+  "walk-20261122_121401": require("../../assets/images/campus/walk-20261122_121401.jpg"),
+  "walk-20261122_120536": require("../../assets/images/campus/walk-20261122_120536.jpg"),
+  "walk-20261122_120539": require("../../assets/images/campus/walk-20261122_120539.jpg"),
+  "cnentryb": require("../../assets/images/campus/cnentryb.jpg"),
+  "cnentryc": require("../../assets/images/campus/cnentryc.jpg"),
+  "cnentryd": require("../../assets/images/campus/cnentryd.jpg"),
+  "cnentrye": require("../../assets/images/campus/cnentrye.jpg"),
   "cn-entrance": require("../../assets/images/campus/cn-entrance.jpeg"),
   "map-cn": require("../../assets/images/campus/map-cn.jpeg"),
   "map-ia": require("../../assets/images/campus/map-ia.jpeg"),
@@ -116,18 +135,118 @@ const WINGS: Record<Wing, { label: string; photo: any; instruction: string }> = 
   },
 };
 
-const ENTRANCE: RouteStep = {
-  photo: P["walk-20261105_111749"],
-  instruction: "Start at the arched main entrance of the Science & Engineering building.",
-  phase: "building",
-};
+// ---- Las 4 entradas a la planta baja del edificio de Ciencias e Ingeniería ----
+// Entrada 1 · Principal (la de la rampa)
+// Entrada 2 · Junto a TI → llega al jardín central (escultura)
+// Entrada 3 · Esquina, viniendo desde HU → labs de CN (izq.) y labs de LA (de frente)
+// Entrada 4 · Andador principal, con las banderas a la izquierda → labs de física
+type Group = "ia-ramp" | "cn-main" | "ia-main"| "ia-ti" | "cn-center" | "cn-labs" | "cn-front" | "cn-front-right" | "physics" | "la-labs";
 
-// Entrada del edificio CN (la de la bandera): inicio para CN114–CN124
-const CN_ENTRANCE: RouteStep = {
-  photo: P["cn-entrance"],
-  instruction: "Go to the entrance of the CN building, the one with the Mexican flag. The labs are along the brick corridor.",
-  phase: "building",
-};
+function groundRoute(group: Group): RouteStep[] {
+  switch (group) {
+    case "ia-ramp":
+      return [
+        {
+          photo: P.cnentryd,
+          instruction: "Enter through the main entrance of the Science & Engineering building and go up the ramp.",
+          phase: "building",
+        },
+        {
+          photo: P["walk-20261122_120129"],
+          instruction: "At the top of the ramp you will see this corridor: the IA classrooms start here.",
+          phase: "class",
+        },
+        {
+          photo: P["walk-20261122_120146"],
+          instruction: "Use this corridor as a reference to find your way. Follow the room numbers on the doors.",
+          phase: "class",
+        },
+      ];
+    case "cn-main":
+      return [
+        {
+          photo: P.cnentrya,
+          instruction: "Walk along the main walkway with the flags on your left and enter through the main entrance of the CN building, the one with the stone tower. When you reach the vending machines, turn left.",
+          phase: "building",
+        },
+        {
+          photo: P["walk-20261122_120242"],
+          instruction: "Use this corridor as a reference. You will pass, in this order, the Computer Classroom (CN103), the Mathematics Learning Center (CEMAT, CN102) and the Computer Lab (CN101).",
+          phase: "class",
+        },
+      ];
+    case "ia-main":
+      return [{
+        photo: P.cnentryd,
+        instruction: "Enter through the main entrance of the Science & Engineering building, the one with the ramp, and turn left. The first IA classrooms start here, and the room numbers go up as you walk.",
+        phase: "building",
+      }];
+    case "ia-ti":
+      return [
+        {
+          photo: P.cnentrya,
+          instruction: "Walk along the main walkway with the flags on your left and enter through the main entrance of the CN building, the one with the stone tower. Walk straight ahead until you reach the vending machines.",
+          phase: "building",
+        },
+        {
+          photo: P["center-building"],
+          instruction: "From the central garden, turn right: the IA room numbers go up this way. If you turn left, they go down (IA105, IA104, IA103).",
+          phase: "building",
+        },
+      ];
+    case "cn-center":
+      return [
+        {
+          photo: P.cnentrya,
+          instruction: "Use the entrance next to the TI building. Walk straight ahead until you reach the vending machines.",
+          phase: "building",
+        },
+        {
+          photo: P["center-building"],
+          instruction: "From the vending machines you will see the metal sculpture in the central garden. Turn right: classrooms CN108 to CN110 are along this corridor.",
+          phase: "building",
+        },
+      ];
+    case "cn-labs":
+      return [{
+        photo: P.cnentryc,
+        instruction: "Use the corner entrance that you find coming from the Humanities building (HU), with HU on your right. Turn left: the CN labs (Electronics, Computer Systems, Renewable Energy, Optoelectronics and Optics) are along this corridor.",
+        phase: "building",
+      }];
+    case "cn-front":
+      return [{
+        photo: P.cnentrya,
+        instruction: "Walk along the main walkway with the flags on your left and enter through the main entrance of the CN building, the one with the stone tower. The labs are along the corridor inside.",
+        phase: "building",
+      }];
+    case "cn-front-right":
+      return [{
+        photo: P.cnentrya,
+        instruction: "Walk along the main walkway with the flags on your left and enter through the main entrance of the CN building, the one with the stone tower. These classrooms are at the far right end of the corridor, right next to the labs.",
+        phase: "building",
+      }];
+    case "physics":
+      return [{
+        photo: P.cnentryb,
+        instruction: "Walk along the main walkway with the flags on your left and use this entrance, just to the left of the Pavement Lab. The Physics labs are on your left.",
+        phase: "building",
+      }];
+    case "la-labs":
+      return [...LA_ROUTE_1];
+  }
+}
+
+// Qué entrada le toca a cada salón de planta baja
+function groupFor(wing: Wing, n: number): Group {
+  if (wing === "la") return "la-labs";
+  if (wing === "ia" && [102, 103, 105, 108, 111].includes(n)) return "ia-ramp";
+  if (wing === "ia") return n <= 104 ? "ia-main" : "ia-ti";
+  if (n <= 104) return "cn-main";
+  if (n <= 111) return "cn-center";
+  if (n >= 122) return "cn-front-right";
+  if (n >= 117) return "cn-front";
+  return "cn-labs";
+}
 
 // Punto de inicio del 2° piso (vista del jardín desde arriba)
 const START_2: RouteStep = {
@@ -143,17 +262,91 @@ const START_2_CN: RouteStep = {
   phase: "building",
 };
 
+// 2° piso de CN (CN220 en adelante): entrada A → escaleras principales → derecha o izquierda
+function cn2Route(n: number): RouteStep[] | null {
+  if (n < 200) return null;
+  const direction =
+    n >= 235
+      ? "turn left: classrooms CN235 and CN237 are on that side."
+      : n >= 220
+        ? "turn right: classrooms CN220 to CN223 are on that side."
+        : "turn right and keep walking past CN220: the room numbers go down until CN218 and CN201.";
+  return [
+    {
+      photo: P.cnentrya,
+      instruction: "Walk along the main walkway with the flags on your left and enter through the main entrance of the CN building, the one with the stone tower.",
+      phase: "building",
+    },
+    {
+      photo: P["walk-20261122_120432"],
+      instruction: `Go up the main stairs to the 2nd floor. At the top, ${direction}`,
+      phase: "class",
+    },
+  ];
+}
+// ---- Edificio LA: misma entrada para planta baja y 2° piso ----
+const LA_ENTRY: RouteStep[] = [
+  {
+    photo: P["walk-20261122_121436"],
+    instruction: "Coming from the Humanities building (HU), you will see the Science & Engineering building. The LA entrance is at the right corner.",
+    phase: "building",
+  },
+];
+const LA_ROUTE_1: RouteStep[] = [
+  ...LA_ENTRY,
+  {
+    photo: P["walk-20261122_121315"],
+    instruction: "This is the main entrance of the LA building. All the LA1xx labs are on your left.",
+    phase: "building",
+  },
+  {
+    photo: P["walk-20261122_121401"],
+    instruction: "Use this corridor as a reference and look at the room numbers on the doors.",
+    phase: "class",
+  },
+];
+const LA_ROUTE_2: RouteStep[] = [
+  ...LA_ENTRY,
+  {
+    photo: P["walk-20261122_121315"],
+    instruction: "This is the main entrance of the LA building. Go up the stairs to the 2nd floor.",
+    phase: "building",
+  },
+  {
+    photo: P["walk-20261122_120542"],
+    instruction: "At the top of the stairs you will reach this corridor.",
+    phase: "class",
+  },
+  {
+    photo: P["walk-20261122_120536"],
+    instruction: "Walk to the right and you will see this corridor. Keep walking and look for the room number of your classroom.",
+    phase: "class",
+  },
+];
+
+// 2° piso de IA: entrada IA → escaleras → derecha → pasillo
+const IA2_ROUTE: RouteStep[] = [
+  {
+    photo: P["walk-20261122_121138"],
+    instruction: "Go to this entrance of the IA building. Go up the stairs to the 2nd floor and turn right.",
+    phase: "building",
+  },
+  {
+    photo: P["walk-20261122_120806"],
+    instruction: "You will see this corridor. Walk along it and follow the room numbers on the doors: from here you reach IA232, IA231 and the next ones in order.",
+    phase: "class",
+  },
+  {
+    photo: P["walk-20261122_120642"],
+    instruction: "This is the view from the other end of the corridor. On this side you will find the lower IA numbers of the 2nd floor.",
+    phase: "class",
+  },
+];
+
 const HALL_2: RouteStep = {
   photo: P["walk-20261105_110928"],
   instruction: "On the 2nd floor, follow the inner hallway. Room numbers are on the frosted glass doors.",
   phase: "class",
-};
-
-// Centro del edificio: CN101–CN104 y hasta CN111 quedan a la derecha
-const CENTER: RouteStep = {
-  photo: P["center-building"],
-  instruction: "Go to the central garden of the Science & Engineering building, where the metal sculpture is. Classrooms CN101 to CN111 are along the corridor on your right.",
-  phase: "building",
 };
 
 // Pasillo del ala IA en el 2° piso (dos vistas)
@@ -171,6 +364,7 @@ const IA_CORRIDOR_FROM_220: RouteStep = {
 type RoomOptions = {
   door?: any; // foto de la puerta
   approach?: any; // foto extra antes de la puerta (vista del edificio)
+  reference?: any; // foto de referencia del pasillo justo antes de la puerta
   name?: string;
   id?: string;
   lab?: boolean;
@@ -186,31 +380,35 @@ export function makeRoom(code: string, wing: Wing, opts: RoomOptions = {}): Plac
   const floorLabel = floor === 2 ? "2nd Floor" : "Ground floor";
   const w = WINGS[wing];
 
-  // 2° piso: empieza en el balcón del jardín. Planta baja: entrada principal + ala
-  const nearCenter = wing === "cn" && floor === 1 && Number(num.replace(/\D/g, "")) <= 111;
-  const firstStep = floor === 2 ? (wing === "cn" ? START_2_CN : START_2) : nearCenter ? CENTER : wing === "cn" ? CN_ENTRANCE : ENTRANCE;
+  // 2° piso: empieza en el balcón del jardín. Planta baja: la entrada que le toca
+  const n = Number(num.replace(/\D/g, ""));
   const steps: RouteStep[] =
     floor === 2
       ? wing === "ia"
-        ? [START_2, IA_CORRIDOR_FROM_201, IA_CORRIDOR_FROM_220]
+        ? [...IA2_ROUTE]
         : wing === "cn"
-          ? [START_2_CN]
-          : [START_2, HALL_2]
-      : nearCenter
-        ? [CENTER]
-        : wing === "cn"
-          ? [CN_ENTRANCE]
-          : [ENTRANCE, { photo: w.photo, instruction: w.instruction, phase: "building" }];
+          ? (cn2Route(n) ?? [START_2_CN])
+          : wing === "la"
+            ? [...LA_ROUTE_2]
+            : [START_2, HALL_2]
+      : groundRoute(groupFor(wing, n));
   if (opts.approach && floor === 1) {
-    steps.splice(2, 0, { photo: opts.approach, instruction: `Look for this side of the building: ${code} is here.`, phase: "building" });
+    steps.push({ photo: opts.approach, instruction: `Look for this side of the building: ${code} is here.`, phase: "building" });
+  }
+
+  if (opts.reference) {
+    steps.push({
+      photo: opts.reference,
+      instruction: "This classroom is on a smaller corridor in the middle of the building. Use this corridor as a reference.",
+      phase: "class",
+    });
   }
 
   if (opts.door) {
     steps.push({ photo: opts.door, instruction: `This is ${code}. Check the number on the door sign.`, phase: "class" });
   } else {
-    // Sin foto de la puerta todavía: solo la foto 1 del piso + un mockup
-    steps.length = 0;
-    steps.push(firstStep, {
+    // Sin foto de la puerta todavía: la ruta + un mockup
+    steps.push({
       instruction: `${code} is on the ${floor === 2 ? "2nd floor" : "ground floor"} of the ${w.label}. Check the number on each door. (Photo coming soon)`,
       phase: "class",
     });
@@ -241,10 +439,10 @@ export function roomFromQuery(query: string): Place | undefined {
   return makeRoom(m[1].toUpperCase() + m[2].toUpperCase(), m[1].toLowerCase() as Wing);
 }
 
-export const campusRooms: Place[] = [
+const allRooms: Place[] = [
   // ---- CN wing (Sciences), ground floor ----
   makeRoom("CN101", "cn", { door: P.cn101, name: "Computer Lab", lab: true }),
-  makeRoom("CN102", "cn", { door: P.cn102, name: "Mathematics Learning Center" }),
+  makeRoom("CN102", "cn", { door: P.cn102, name: "Mathematics Learning Center (CEMAT)" }),
   makeRoom("CN103", "cn", { door: P.cn103, name: "Computer Classroom" }),
   makeRoom("CN104", "cn", { door: P.cn104, name: "Communications Rooms" }),
   makeRoom("CN114", "cn", { door: P.cn114, name: "Electronics Lab", lab: true }),
@@ -271,7 +469,32 @@ export const campusRooms: Place[] = [
   makeRoom("CN237", "cn", { door: P.cn237 }),
   makeRoom("CN235", "cn", { door: P.cn225 }), // la foto se llama cn225 pero es CN235
 
-  makeRoom("Biomedical Systems Lab", "cn", { id: "biomedical-lab", door: P["walk-20261105_111126"], lab: true, floor: 1 }),
+  {
+    ...makeRoom("Biomedical Systems Lab", "cn", { id: "biomedical-lab", lab: true, floor: 2 }),
+    steps: [
+      {
+        map: P["map-cn"],
+        photo: P.cnentryc,
+        instruction: "Use the corner entrance that you find coming from the Humanities building (HU), and go up the stairs to the 2nd floor.",
+        phase: "building",
+      },
+      {
+        photo: P["walk-20261122_120542"],
+        instruction: "On the 2nd floor you will reach this main corridor.",
+        phase: "class",
+      },
+      {
+        photo: P["walk-20261122_120539"],
+        instruction: "Use this corridor as a reference to find your way.",
+        phase: "class",
+      },
+      {
+        photo: P["walk-20261105_111126"],
+        instruction: "This is the Biomedical Systems Lab. Check the sign next to the door.",
+        phase: "class",
+      },
+    ],
+  },
 
   // ---- IA wing (Engineering) ----
   // Salones del Anexo 1 sin foto de puerta
@@ -308,8 +531,8 @@ export const campusRooms: Place[] = [
   makeRoom("IA103", "ia", { door: P.ia103 }),
   makeRoom("IA105", "ia", { door: P.ia105 }),
   makeRoom("IA108", "ia", { door: P.ia108 }),
-  makeRoom("IA120", "ia", { door: P.ia120, approach: P["ia120-2"] }),
-  makeRoom("IA121", "ia", { door: P.ia121, approach: P["ia121-2"] }),
+  makeRoom("IA120", "ia", { door: P.ia120, approach: P["ia120-2"], reference: P["walk-20261122_120139"] }),
+  makeRoom("IA121", "ia", { door: P.ia121, approach: P["ia121-2"], reference: P["walk-20261122_120139"] }),
   makeRoom("IA215", "ia", { door: P.ia215 }),
   makeRoom("IA216", "ia", {
     door: P["walk-20261105_111038"],
@@ -349,3 +572,14 @@ export const campusRooms: Place[] = [
   makeRoom("LA216", "la", { door: P.la216, name: "Coatings Lab", lab: true }),
   makeRoom("Civil Engineering Lab", "la", { id: "civil-lab", door: P["la-laboratorio-de-ingeniera-civil"], lab: true, floor: 1 }),
 ];
+
+// Orden: CN planta baja → CN 2° piso → IA planta baja → IA 2° piso → LA
+function sortKey(p: Place): number {
+  const id = String(p.id).toUpperCase();
+  const wing = id.startsWith("IA") ? 2 : id.startsWith("LA") || id.startsWith("CIVIL") ? 3 : 1;
+  const floor = p.floor === "2nd Floor" ? 1 : 0;
+  const num = parseInt(id.replace(/\D/g, ""), 10) || 999;
+  return wing * 10000 + floor * 1000 + num;
+}
+
+export const campusRooms: Place[] = [...allRooms].sort((a, b) => sortKey(a) - sortKey(b));
