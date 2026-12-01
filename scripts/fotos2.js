@@ -1,12 +1,13 @@
 const fs = require("fs");
 const path = require("path");
 const sharp = require("sharp");
+const heicConvert = require("heic-convert");
 
 const downloads = path.join(process.env.USERPROFILE, "Downloads");
 const dst = path.join(downloads, "fotos-app2");
 
 // Carpetas que buscamos y el prefijo que les ponemos
-const PREFIX = { food: "food-", sport: "sports-", other: "other-", portadas: "" };
+const PREFIX = { food: "food-", sport: "sports-", other: "other-", portadas: "", nuevas: "new-" };
 
 // Busca carpetas Food / Sport / Other en Descargas (hasta 2 niveles adentro)
 function findFolders(dir, depth = 0) {
@@ -25,7 +26,7 @@ function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) return walk(full);
-    return /\.(jpe?g|png)$/i.test(e.name) ? [full] : [];
+    return /\.(jpe?g|png|heic)$/i.test(e.name) ? [full] : [];
   });
 }
 
@@ -54,7 +55,12 @@ function slug(text) {
       while (used.has(name)) name = `${base}-${i++}`;
       used.add(name);
 
-      await sharp(file)
+       // Las fotos HEIC del iPhone se convierten a JPG primero
+      const input = /\.heic$/i.test(file)
+        ? Buffer.from(await heicConvert({ buffer: fs.readFileSync(file), format: "JPEG", quality: 0.9 }))
+        : file;
+
+      await sharp(input)
         .rotate()
         .resize({ width: 1280, height: 1280, fit: "inside", withoutEnlargement: true })
         .jpeg({ quality: 72 })
