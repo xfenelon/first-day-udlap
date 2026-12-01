@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, fonts } from "../constants/theme";
@@ -8,12 +8,38 @@ import { loadTasks, saveTasks } from "../data/tasks";
 
 // Opciones predefinidas (prevención de errores)
 const SUBJECTS = ["HCI", "Calculus II", "Physics", "Databases", "Personal"];
-const DUE_OPTIONS = ["Today", "Tomorrow", "This week"];
+// Los próximos 7 días: Today, Tomorrow, Thu, Dec 3...
+function nextDays(): string[] {
+  const days = ["Today", "Tomorrow"];
+  for (let i = 2; i < 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() + i);
+    days.push(d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }));
+  }
+  return days;
+}
+const DUE_OPTIONS = nextDays();
 
 export default function NewTaskScreen() {
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState("");
   const [due, setDue] = useState("Today");
+
+  // Si viene un id, estamos editando una tarea que ya existe
+  const { id } = useLocalSearchParams<{ id?: string }>();
+  const isEditing = !!id;
+
+  useEffect(() => {
+    if (!id) return;
+    loadTasks().then((tasks) => {
+      const task = tasks.find((t) => t.id === id);
+      if (task) {
+        setTitle(task.title);
+        setSubject(task.subject);
+        setDue(task.due);
+      }
+    });
+  }, [id]);
 
   // Solo se puede guardar si hay título y materia
   const canSave = title.trim() !== "" && subject !== "";
@@ -29,14 +55,21 @@ export default function NewTaskScreen() {
 
   async function handleSave() {
     const tasks = await loadTasks();
-    const newTask = {
-      id: Date.now().toString(),
-      title: title.trim(),
-      subject,
-      due,
-      done: false,
-    };
-    await saveTasks([...tasks, newTask]);
+    if (isEditing) {
+      // Actualiza la tarea existente
+      await saveTasks(
+        tasks.map((t) => (t.id === id ? { ...t, title: title.trim(), subject, due } : t))
+      );
+    } else {
+      const newTask = {
+        id: Date.now().toString(),
+        title: title.trim(),
+        subject,
+        due,
+        done: false,
+      };
+      await saveTasks([...tasks, newTask]);
+    }
     goBack();
   }
 
@@ -45,7 +78,7 @@ export default function NewTaskScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {/* Encabezado con botón para cerrar */}
         <View style={styles.header}>
-          <Text style={styles.title}>NEW TASK</Text>
+          <Text style={styles.title}>{isEditing ? "EDIT TASK" : "NEW TASK"}</Text>
           <Pressable
             onPress={() => goBack()}
             style={styles.closeButton}
@@ -110,7 +143,7 @@ export default function NewTaskScreen() {
           style={[styles.saveButton, !canSave && styles.saveButtonDisabled]}
           accessibilityRole="button"
         >
-          <Text style={styles.saveButtonText}>Save task</Text>
+          <Text style={styles.saveButtonText}>{isEditing ? "Save changes" : "Save task"}</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>

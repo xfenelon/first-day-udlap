@@ -25,7 +25,7 @@ export default function NotificationsScreen() {
         {/* Barra superior */}
         <View style={styles.topBar}>
           <Text style={styles.topBarText}>{student.id}</Text>
-          <Ionicons name="battery-half-outline" size={22} color={colors.text} />
+          
         </View>
 
         {/* NOW: siguiente clase */}

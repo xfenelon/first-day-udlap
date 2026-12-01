@@ -40,7 +40,7 @@ export default function TasksScreen() {
         {/* Barra superior */}
         <View style={styles.topBar}>
           <Text style={styles.topBarText}>{student.id}</Text>
-          <Ionicons name="battery-half-outline" size={22} color={colors.text} />
+          
         </View>
 
         {/* Título y botón + */}
@@ -94,6 +94,14 @@ export default function TasksScreen() {
                   </View>
                 </Pressable>
 
+                                <Pressable
+                  onPress={() => router.push({ pathname: "/new-task", params: { id: task.id } })}
+                  style={styles.deleteButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Edit ${task.title}`}
+                >
+                  <Ionicons name="create-outline" size={22} color={colors.text} />
+                </Pressable>
                 <Pressable
                   onPress={() => deleteTask(task.id)}
                   style={styles.deleteButton}
