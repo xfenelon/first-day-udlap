@@ -3,9 +3,9 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Dimensions, Image, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Bear from "../components/Bear";
 import { colors, fonts } from "../constants/theme";
 import { findPlace } from "../data/places";
-
 export default function NavigateScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const place = findPlace(id ?? "");
@@ -47,7 +47,7 @@ export default function NavigateScreen() {
       <SafeAreaView style={styles.safe}>
         {header}
         <View style={styles.centered}>
-          <Image source={require("../../assets/images/bear.png")} style={styles.bearMedium} resizeMode="contain" />
+          <Bear style={styles.bearMedium} />
           <Text style={styles.bigText}>We're still mapping this route!</Text>
           <Text style={styles.smallText}>Our team is taking photos of this route. Check again soon!</Text>
         </View>
@@ -61,7 +61,7 @@ export default function NavigateScreen() {
       <SafeAreaView style={styles.safe}>
         {header}
         <View style={styles.centered}>
-          <Image source={require("../../assets/images/bear.png")} style={styles.bearBig} resizeMode="contain" />
+          <Bear waving style={styles.bearBig} />
           <Text style={styles.bigText}>You made it! 🎉</Text>
           <Text style={styles.smallText}>
             Welcome to {place.name}.{place.category === "classroom" ? " Have a great class!" : " Enjoy!"}

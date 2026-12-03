@@ -1,12 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Bear from "../../components/Bear";
 import { colors, fonts } from "../../constants/theme";
 import { student } from "../../data/mock";
 import { resetTasks } from "../../data/tasks";
-
 // Opciones de la lista (las mismas del prototipo)
 const OPTIONS = [
   { id: "profile", label: "Your profile", icon: "person-circle-outline" },
@@ -39,6 +39,12 @@ export default function SettingsScreen() {
       return;
     }
     // El resto de opciones todavía no existen
+       if (id === "appearance") {
+      setMessage("");
+      router.push("/appearance");
+      return;
+    }
+    // El resto de opciones todavía no existen
     setMessage(`"${label}" is coming soon`);
   }
 
@@ -60,12 +66,7 @@ export default function SettingsScreen() {
 
         {/* Tarjeta del estudiante */}
         <View style={styles.profileCard}>
-          <Image
-            source={require("../../../assets/images/bear.png")}
-            style={styles.avatar}
-            resizeMode="contain"
-            accessibilityLabel="Bear mascot"
-          />
+          <Bear style={styles.avatar} />
           <View>
             <Text style={styles.profileName}>{student.name}</Text>
             <Text style={styles.profileId}>Student ID: {student.id}</Text>

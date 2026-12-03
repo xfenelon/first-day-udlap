@@ -9,8 +9,8 @@ import {
   Text,
   TextInput
 } from "react-native";
+import Bear from "../components/Bear";
 import { colors, fonts } from "../constants/theme";
-
 export default function LoginScreen() {
   const [studentId, setStudentId] = useState("");
   const [password, setPassword] = useState("");
@@ -61,12 +61,7 @@ export default function LoginScreen() {
         <Text style={styles.buttonText}>ENTER</Text>
       </Pressable>
 
-      <Image
-        source={require("../../assets/images/bear-wave.gif")}
-        style={styles.bear}
-        resizeMode="contain"
-        accessibilityLabel="Bear mascot waving"
-      />
+      <Bear waving style={styles.bear} />
     </KeyboardAvoidingView>
   );
 }

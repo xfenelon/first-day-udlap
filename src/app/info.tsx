@@ -1,10 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Bear from "../components/Bear";
 import { colors, fonts } from "../constants/theme";
 import { student } from "../data/mock";
-
 type Item = {
   icon: keyof typeof Ionicons.glyphMap;
   title: string;
@@ -132,12 +132,7 @@ export default function InfoScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {/* El oso con la introducción */}
         <View style={styles.introBox}>
-          <Image
-            source={require("../../assets/images/bear.png")}
-            style={styles.bear}
-            resizeMode="contain"
-            accessibilityLabel="Bear mascot"
-          />
+          <Bear style={styles.bear} />
           <Text style={styles.introText}>{page.intro}</Text>
         </View>
 

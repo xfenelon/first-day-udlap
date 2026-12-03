@@ -2,9 +2,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Bear from "../../components/Bear";
 import { colors, fonts } from "../../constants/theme";
 import { exploreItems, nextClass, student } from "../../data/mock";
-
 export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
@@ -17,12 +17,7 @@ export default function HomeScreen() {
 
         {/* Saludo del oso */}
         <View style={styles.greeting}>
-          <Image
-            source={require("../../../assets/images/bear-wave.gif")}
-            style={styles.bear}
-            resizeMode="contain"
-            accessibilityLabel="Bear mascot"
-          />
+          <Bear waving style={styles.bear} />
           <Text style={styles.greetingText}>
             Hi {student.name}! Where do you want to go today?
           </Text>

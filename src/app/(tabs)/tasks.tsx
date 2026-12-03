@@ -1,12 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Bear from "../../components/Bear";
 import { colors, fonts } from "../../constants/theme";
 import { student } from "../../data/mock";
 import { Task, loadTasks, saveTasks } from "../../data/tasks";
-
 export default function TasksScreen() {
   const [tasks, setTasks] = useState<Task[]>([]);
 
@@ -114,12 +114,7 @@ export default function TasksScreen() {
             ))
           )}
 
-          <Image
-            source={require("../../../assets/images/bear.png")}
-            style={styles.bear}
-            resizeMode="contain"
-            accessibilityLabel="Bear mascot"
-          />
+          <Bear style={styles.bear} />
         </View>
       </ScrollView>
     </SafeAreaView>
